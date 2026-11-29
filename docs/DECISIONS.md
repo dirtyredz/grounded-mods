@@ -24,3 +24,10 @@ assets, with bug reports; keeping UE4SS on the host.
 (gitignored); `dist/` ignored. Tool binaries and extracted assets are never committed.
 **Why:** same shape as the other game-mod workspaces; game data and third-party binaries do not
 belong in git.
+
+## 2026-11-29 - Codex sign-off waived for the first push review
+
+**Decision:** The owner waived the Codex (Sol) sign-off for this one review (first push of the root repo and
+the new public mod repo). The lenses and the review-signoff run on Claude instead. Applies to this review only.
+**Why:** Codex launches were refused with `WORK_EXECUTION_CAPACITY` on every attempt; the owner chose to run
+the review on Claude rather than wait.
