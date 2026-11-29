@@ -13,7 +13,7 @@
   Ends "OK (exit 0)" or "FAILED (exit N)". Exit: 0 ok, 1 prerequisite refused, 2 failure.
 
 .PARAMETER PakDir
-  Folder holding zzGroundedQoL_P.* and zzGroundedQoL_BP_P.* ({pak,ucas,utoc} each) (default: ..\..\dist relative to this script, else the script's folder).
+  Folder holding zzGroundedQoL_P.* and zzGroundedQoL_BP_P.* ({pak,ucas,utoc} each) (default: ..\..\mods\GroundedQoL\dist relative to this script, else the script's folder).
 .PARAMETER DryRun
   Print the plan; touch nothing.
 .PARAMETER Undo
@@ -38,7 +38,8 @@ function Finish([int]$c, [string]$why) {
 
 try {
   if (-not $PakDir) {
-    $PakDir = if (Test-Path (Join-Path $PSScriptRoot '..\..\dist')) { Join-Path $PSScriptRoot '..\..\dist' } else { $PSScriptRoot }
+    $modDist = Join-Path $PSScriptRoot '..\..\mods\GroundedQoL\dist'
+    $PakDir = if (Test-Path $modDist) { $modDist } else { $PSScriptRoot }
   }
   $win64 = Join-Path $GameDir 'Maine\Binaries\Win64'
   $paks = Join-Path $GameDir 'Maine\Content\Paks'

@@ -1,6 +1,8 @@
-# ARCHITECTURE - how a Grounded pak mod works
+# ARCHITECTURE - the game and how its mods load
 
 For where files live see [../STRUCTURE.md](../STRUCTURE.md). Evidence: [research/grounded-pak-check.md](research/grounded-pak-check.md).
+The pak build pipeline (extract, patch, repack, transplant) is documented in the mod repo:
+`mods/GroundedQoL/docs/ARCHITECTURE.md`.
 
 ## The game
 
@@ -16,21 +18,3 @@ each container is a `.pak` stub plus `.ucas` (data) and `.utoc` (index), with a 
   auto-loaded on a multiplayer **host** crashes the game; see 07-our-setup.md for the workaround.
 
 Our own mods are pak-only, to drop the UE4SS dependency.
-
-## Build pipeline (proven offline 2026-11-29)
-
-```
-game Paks dir --retoc to-legacy--> legacy .uasset/.uexp --UAssetGUI tojson--> JSON
-   JSON --patch script (edit values / add property)--> JSON --UAssetGUI fromjson--> legacy assets
-   legacy assets --retoc to-zen--> zzGroundedQoL_P.pak/.ucas/.utoc --> Maine\Content\Paks\
-
-   stock BP chunk --transplant-bp.js (in-place value edits)--> zzGroundedQoL_BP_P.pak/.ucas/.utoc (BP_SurvivalPlayerCharacter is never to-zen'd)
-```
-
-- Extract: `retoc to-legacy --version UE4_27 -f <name> "<Paks dir>" <out>` (the Paks **directory**
-  is the input; global.utoc is required).
-- Dump/load: `UAssetGUI tojson|fromjson <in> <out> VER_UE4_27`. No `.usmap` needed: assets use
-  tagged (versioned) properties.
-- Pack: `retoc to-zen --version UE4_27 <legacy dir> <name>_P.utoc`.
-- A whole-asset override must be regenerated from the current game assets after every game patch,
-  so the build is a script (planned, see ROADMAP), never a hand edit.

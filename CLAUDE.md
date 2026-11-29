@@ -5,8 +5,8 @@ How to work in this repo. Orientation lives in the doc set; read those, don't du
 - **[README.md](README.md)** - quick-start and mod index.
 - **[STRUCTURE.md](STRUCTURE.md)** - where things live.
 - **[07-our-setup.md](07-our-setup.md)** - what is installed on host7 and host3 right now.
-- **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** - how a pak mod is built (extract, patch, repack).
-- **[docs/TOOLS.md](docs/TOOLS.md)** - retoc / UAssetGUI: where they live, how to fetch them.
+- **[mods/GroundedQoL/](mods/GroundedQoL/)** - the mod itself: its own public repo (https://github.com/dirtyredz/Grounded-QoL), gitignored here. Build, install, patch tooling and the mod docs (architecture, gotchas, testing, toolchain) live there.
+- **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** - the game and how its mods load.
 - **[docs/DECISIONS.md](docs/DECISIONS.md) / [FEATURES.md](docs/FEATURES.md) /
   [ROADMAP.md](docs/ROADMAP.md) / work items (`dk list`) / [GOTCHAS.md](docs/GOTCHAS.md)**
 - **[docs/research/](docs/research/)** - the pak-only QoL research and the asset feasibility check.

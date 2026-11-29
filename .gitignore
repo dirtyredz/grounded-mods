@@ -7,7 +7,7 @@ dist/
 *.ucas
 *.utoc
 
-# Tool binaries: never commit. Fetch them per docs/TOOLS.md into C:\Tools\ or tools/bin/.
+# Tool binaries: never commit. Fetch them per mods/GroundedQoL/docs/TOOLS.md into C:\Tools\ or tools/bin/.
 tools/bin/
 *.exe
 *.dll
