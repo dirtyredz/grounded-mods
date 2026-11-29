@@ -41,4 +41,4 @@ Delete the three `zzGroundedQoL_P.*` files from `Maine\Content\Paks\`; put `dwma
 ## Solo smoke (host7, automated)
 
 `powershell -File scripts\test\solo-test.ps1 [-DryRun] [-MaxMinutes 4]` installs the pak with UE4SS off, launches Grounded,
-checks the log for the pak mount line and fatal errors, closes the game and restores. It does not check values.
+checks the game holds the pak open (shipping Grounded writes no Maine.log, so a locked `.ucas` is the mount signal) and that nothing crashes, closes the game and restores. It does not check values.

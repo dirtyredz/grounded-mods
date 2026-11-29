@@ -1,15 +1,16 @@
 <#
 .SYNOPSIS
-  Solo smoke test of zzGroundedQoL_P on this PC with UE4SS off: install, launch, watch the log, close, restore.
+  Solo smoke test of zzGroundedQoL_P on this PC with UE4SS off: install, launch, probe the pak mount, close, restore.
 
 .DESCRIPTION
   Refuses if Grounded is running or a zzGroundedQoL_P triplet is already installed. Renames
   Maine\Binaries\Win64\dwmapi.dll to dwmapi.dll.off, copies dist\zzGroundedQoL_P.{pak,ucas,utoc} into
-  Maine\Content\Paks, launches steam://rungameid/962130, waits for the game process, then watches
-  %LOCALAPPDATA%\Maine\Saved\Logs\Maine.log for the pak mount line and fatal errors until
-  -MaxMinutes elapse. Closes the game (CloseMainWindow; kill only if it ignores that for 90 s). A finally
-  block always restores dwmapi.dll and removes the pak triplet.
-  PASS = process stayed up, pak mount line seen, no fatal-error lines. This does not check the values
+  Maine\Content\Paks, launches steam://rungameid/962130, waits for the game process, then (shipping Grounded
+  writes no Maine.log) from 60 s on probes whether the game holds zzGroundedQoL_P.ucas open (an exclusive open
+  fails with a sharing violation = mounted; zAchievementEnabler_P.ucas is logged as a control) and watches for an
+  early exit or new files under Saved\Crashes until -MaxMinutes elapse. Closes the game (CloseMainWindow; kill
+  if ignored for 30 s). A finally block always restores dwmapi.dll and removes the pak triplet.
+  PASS = process stayed up, our ucas locked by the game, no crash artifact. This does not check the values
   in game: those are the owner's steps in docs/TESTING.md.
   Runs from any directory; ends "OK (exit 0)" / "FAILED (exit N)". Exit: 0 pass, 1 prerequisite, 2 test failed.
 
@@ -33,13 +34,22 @@ Initialize-OwnerRun 'solo-test'
 Write-Log "Solo test zzGroundedQoL_P ($(if ($DryRun) { 'dry run' } else { 'execute' })). Repo: $script:RepoRoot"
 
 $PakName = 'zzGroundedQoL_P'
+
+# True when another process holds the file open (sharing violation); false when we could open it exclusively.
+function Test-FileLocked([string]$Path) {
+  if (-not (Test-Path -LiteralPath $Path)) { return $false }
+  try {
+    $fs = [System.IO.File]::Open($Path, 'Open', 'Read', 'None')
+    $fs.Close()
+    return $false
+  } catch [System.IO.IOException] { return $true }
+}
 $exts = 'pak', 'ucas', 'utoc'
 $bin = Join-Path $GameDir 'Maine\Binaries\Win64'
 $paks = Join-Path $GameDir 'Maine\Content\Paks'
 $dll = Join-Path $bin 'dwmapi.dll'
 $dllOff = Join-Path $bin 'dwmapi.dll.off'
 $dist = Join-Path $script:RepoRoot 'dist'
-$logDir = Join-Path $env:LOCALAPPDATA 'Maine\Saved\Logs'
 $procName = 'Maine-Win64-Shipping'
 
 if (Get-Process -Name $procName -ErrorAction SilentlyContinue) { Complete-OwnerRun 1 'Grounded is already running; close it first.' }
@@ -52,7 +62,7 @@ if (-not (Test-Path -LiteralPath $dll)) { Write-Log 'dwmapi.dll not present (UE4
 
 if ($DryRun) {
   Write-Log "DRY RUN: would rename $dll -> $dllOff, copy $PakName.{pak,ucas,utoc} to $paks, launch steam://rungameid/962130,"
-  Write-Log "DRY RUN: watch $logDir\Maine.log for '$PakName' and fatal errors for up to $MaxMinutes min, close the game, then restore."
+  Write-Log "DRY RUN: from 60 s on, probe whether the game holds $PakName.ucas open (mounted; zAchievementEnabler_P.ucas as control) and watch for early exit or new Saved\Crashes files, up to $MaxMinutes min; close the game, then restore."
   Complete-OwnerRun 0
 }
 
@@ -76,31 +86,33 @@ try {
   Write-Log "Game process up (PID $($proc.Id))."
 
   $deadline = $launchedAt.AddMinutes($MaxMinutes)
-  $mounted = $false; $fatal = $null; $crashed = $false; $log = $null
+  $crashDirs = @((Join-Path $env:LOCALAPPDATA 'Maine\Saved\Crashes'), (Join-Path $GameDir 'Maine\Saved\Crashes'))
+  $mounted = $false; $crashed = $false; $crashNote = $null
   while ((Get-Date) -lt $deadline) {
     Start-Sleep -Seconds 5
-    if (-not (Get-Process -Id $proc.Id -ErrorAction SilentlyContinue)) { $crashed = $true; break }
-    $log = Get-ChildItem -LiteralPath $logDir -Filter 'Maine*.log' -ErrorAction SilentlyContinue |
-      Where-Object { $_.LastWriteTime -gt $launchedAt } | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-    if (-not $log) { continue }
-    $text = (Get-Content -LiteralPath $log.FullName -ErrorAction SilentlyContinue) -join "`n"
-    if (-not $mounted -and $text -match $PakName) { $mounted = $true; Write-Log "Pak mount line seen in $($log.Name)." }
-    if ($text -match '(?m)^.*(Fatal error|Assertion failed|Unhandled Exception|Failed to mount).*$') { $fatal = $Matches[0]; break }
+    if (-not (Get-Process -Id $proc.Id -ErrorAction SilentlyContinue)) { $crashed = $true; $crashNote = 'game process exited early'; break }
+    $newCrash = $crashDirs | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object {
+      Get-ChildItem -LiteralPath $_ -Force -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -gt $launchedAt } } | Select-Object -First 1
+    if ($newCrash) { $crashed = $true; $crashNote = "new crash artifact: $($newCrash.FullName)"; break }
+    if (-not $mounted -and ((Get-Date) - $launchedAt).TotalSeconds -ge 60) {
+      $ours = Test-FileLocked (Join-Path $paks "$PakName.ucas")
+      $control = Test-FileLocked (Join-Path $paks 'zAchievementEnabler_P.ucas')
+      Write-Log "Mount probe: $PakName.ucas locked=$ours; control zAchievementEnabler_P.ucas locked=$control"
+      if ($ours) { $mounted = $true }
+    }
   }
-  Write-Log ("Watch ended: crashed={0} mounted={1} fatal={2} uptime={3:N0}s" -f $crashed, $mounted, $fatal, ((Get-Date) - $launchedAt).TotalSeconds)
-  if ($log) { Write-Log "Log tail ($($log.FullName)):"; Get-Content -LiteralPath $log.FullName -Tail 15 | ForEach-Object { Write-Log "  $_" } }
+  Write-Log ("Watch ended: crashed={0} mounted={1} uptime={2:N0}s {3}" -f $crashed, $mounted, ((Get-Date) - $launchedAt).TotalSeconds, $crashNote)
 
   if (-not $crashed) {
     $p = Get-Process -Id $proc.Id -ErrorAction SilentlyContinue
     if ($p) {
       Write-Log 'Closing the game (CloseMainWindow).'
       [void]$p.CloseMainWindow()
-      if (-not $p.WaitForExit(90000)) { Write-Log 'Game ignored CloseMainWindow for 90 s; killing it.'; $p.Kill(); [void]$p.WaitForExit(15000) }
+      if (-not $p.WaitForExit(30000)) { Write-Log 'Game ignored CloseMainWindow for 30 s; killing it.'; $p.Kill(); [void]$p.WaitForExit(15000) }
     }
   }
-  if ($crashed) { $result = 'game exited early (crash?)' }
-  elseif ($fatal) { $result = "fatal log line: $fatal" }
-  elseif (-not $mounted) { $result = "no '$PakName' line found in the game log" }
+  if ($crashed) { $result = $crashNote }
+  elseif (-not $mounted) { $result = "$PakName.ucas never showed as locked by the game (not mounted)" }
 } catch {
   $result = "error: $($_.Exception.Message)"
 } finally {
@@ -110,5 +122,5 @@ try {
   Write-Log ("Restore: dwmapi.dll present={0}; leftover pak files={1}" -f (Test-Path -LiteralPath $dll), $stillThere.Count)
 }
 if ($result) { Complete-OwnerRun 2 $result }
-Write-Log 'PASS: pak mounted, no fatal lines, game closed.'
+Write-Log 'PASS: pak mounted (file locked by the game), no crash, game closed.'
 Complete-OwnerRun 0
