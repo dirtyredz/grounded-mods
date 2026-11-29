@@ -7,7 +7,7 @@
   running, if the Steam build id differs from -ExpectedBuild, or if the pak trio is missing / its hashes differ
   from -PakDir\SHA256SUMS-style check (compared to a hash list built from -PakDir at copy time).
   MOVES (never deletes) into Grounded\_mods-2026-11-29\nexus-disabled\ : Win64\dwmapi.dll(.off/.disabled),
-  Win64\ue4ss\, and Paks\AutoPickUp_P.* and zAchievementEnabler_P.* (the Nexus paks). Then copies the pak trio
+  Win64\ue4ss\, and (the pak-only mods AutoPickUp_P and zAchievementEnabler_P stay in place). Then copies the pak trio
   into Paks and verifies hashes. Removes the host desktop shortcuts for late injection / auto-inject, moving them
   into nexus-disabled\shortcuts. Writes nexus-disabled\restore.ps1 which reverses all of it.
   Ends "OK (exit 0)" or "FAILED (exit N)". Exit: 0 ok, 1 prerequisite refused, 2 failure.
@@ -73,12 +73,7 @@ try {
     $p = Join-Path $win64 $n
     if (Test-Path -LiteralPath $p) { $moves.Add(@{ From = $p; To = (Join-Path $off "Win64\$n") }) }
   }
-  foreach ($stem in 'AutoPickUp_P', 'zAchievementEnabler_P') {
-    foreach ($e in $exts) {
-      $p = Join-Path $paks "$stem.$e"
-      if (Test-Path -LiteralPath $p) { $moves.Add(@{ From = $p; To = (Join-Path $off "Paks\$stem.$e") }) }
-    }
-  }
+  # Pak-only mods (AutoPickUp_P, zAchievementEnabler_P) stay in place: they need no UE4SS.
   $desk = @([Environment]::GetFolderPath('Desktop'), [Environment]::GetFolderPath('CommonDesktopDirectory'), [Environment]::GetFolderPath('Startup'), [Environment]::GetFolderPath('CommonStartup')) | Where-Object { $_ -and (Test-Path -LiteralPath $_) }
   foreach ($d in $desk) {
     Get-ChildItem -LiteralPath $d -Filter *.lnk -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'QoL|Grounded - load|Play Grounded' } | ForEach-Object {
