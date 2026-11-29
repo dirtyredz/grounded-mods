@@ -14,6 +14,7 @@ binaries and extracted game assets are never tracked.
 - `docs/research/` - the pak-only QoL research, the asset feasibility check and follow-up findings (2026-11-29).
 - `docs/plans/` - the GroundedQoL plan.
 - `scripts/install/` - copies of the install record scripts kept in the game folder (`Grounded\_mods-2026-11-29\`): uninstall, UE4SS late injection (`inject-ue4ss`), the auto-inject watcher and its installer, and the install manifest. `switch-to-pak.ps1` switches a PC from the Nexus mods to the GroundedQoL paks (default pak folder `mods/GroundedQoL/dist`). They resolve paths relative to their own folder. `switch-to-pak.ps1` deliberately copies the paks itself (owner PC switch) and overlaps `mods/GroundedQoL/scripts/install/install-paks.ps1`, the generic installer.
+- `scripts/ue4ss/` - `install-test.ps1` / `uninstall-test.ps1`: the UE4SS v4.0.0 host-safety experiment (install with no mods, manifest-driven exact removal). See its README.
 - `tools/research/` - Node one-offs used by the feasibility research: `names.js` (package summary + name map), `find.js` (search UAssetGUI JSON), `propflags.js` / `exegrep.js` (read property flags / strings from the game exe).
 - `mods/GroundedQoL/` - ignored here; own repo: build, install and test scripts, patch tooling, mod docs.
 
