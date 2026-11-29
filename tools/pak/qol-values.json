@@ -1,1 +1,1 @@
-{ "hauling": 20, "storageRadius": 20000 }
+{ "hauling": 20, "storageRadius": 20000, "typeRestrictedRadius": 20000 }

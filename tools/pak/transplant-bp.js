@@ -1,8 +1,8 @@
 // transplant-bp.js - build a BP-only pak by patching the STOCK BP_SurvivalPlayerCharacter zen chunk in place.
 // Why: retoc to-zen corrupts this package (384 bundles, From=-1 arcs, 152 bogus "UnknownExport" imports).
-// Here the stock chunk (bundles, import map, arcs) is kept byte-for-byte; only two same-size values change.
+// Here the stock chunk (bundles, import map, arcs) is kept byte-for-byte; only three same-size values change.
 //   node tools/pak/transplant-bp.js --out <dir> [--name zzGroundedQoL_BP_P] [--paks <Paks dir>] [--retoc <retoc.exe>]
-//                                   [--hauling 20] [--radius 20000]
+//                                   [--hauling 20] [--radius 20000] [--typeradius 20000]
 // Defaults: paks = the Steam game Paks dir, retoc = C:\Tools\grounded\retoc.exe; hauling/radius come from
 // qol-values.json (the one place for these numbers). Output <out>/<name>.{pak,ucas,utoc}. Ends "OK" or "FAILED" (exit 2).
 // The container id is derived from <name> by retoc and written into the header chunk, so any name works.
@@ -16,6 +16,7 @@ const STUB = Buffer.from('CgAAAC4uLy4uLy4uLwAAAAAAAAAAAAAAAAABAAAAcgAAAAAAAAAIAA
 const EDITS = [ // export, property, stock value, qol-values.json key
   { exp: 'HaulingComponent', prop: 'Capacity', base: 5, float: false, key: 'hauling', val: arg('hauling') },
   { exp: 'ProximityInventoryComponent', prop: 'StorageRadius', base: 2000, float: true, key: 'storageRadius', val: arg('radius') },
+  { exp: 'ProximityInventoryComponent', prop: 'TypeRestrictedStorageRadius', base: 4000, float: true, key: 'typeRestrictedRadius', val: arg('typeradius') },
 ];
 const fail = (m) => { console.error('FAILED: ' + m); process.exit(2); };
 const run = (...a) => { const r = cp.spawnSync(retoc, a, { encoding: 'utf8', maxBuffer: 1 << 28 }); if (r.status !== 0) fail('retoc ' + a[0] + ': ' + (r.stderr || r.stdout)); return r.stdout + r.stderr; };
@@ -66,7 +67,7 @@ for (const e of EDITS) {
 }
 const diff = []; for (let i = 0; i < b.length; i++) if (b[i] !== stock[i]) diff.push(i);
 if (b.length !== stock.length || diff.some((i) => !EDITS.some((e) => i >= e.at && i < e.at + 4))) fail('unexpected byte difference');
-console.log('chunk differs from stock in ' + diff.length + ' bytes, all inside the 2 edited values; size unchanged (' + b.length + ')');
+console.log('chunk differs from stock in ' + diff.length + ' bytes, all inside the ' + EDITS.length + ' edited values; size unchanged (' + b.length + ')');
 
 // 4. container header = stock store entry for the BP (2 bundles, 126 imported ids, load order) under this container's id
 const sh = fs.readFileSync(hdrFile);

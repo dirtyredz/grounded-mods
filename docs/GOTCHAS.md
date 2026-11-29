@@ -21,8 +21,8 @@ Traps. Each: **trap -> why -> do instead.** Source: [research/grounded-pak-check
 - **Coziness is an ADDED property, not an edited one.** -> `GlobalBuildingData` does not serialize
   `CozinessCheckRadius` (it uses the native default). -> Add a new FloatProperty tag **and** the
   name-map entry (clone an existing FloatProperty). Proven at file level; in-game untested.
-- **Pallets have a separate radius.** -> `TypeRestrictedStorageRadius` (4000) is a different field
-  from `StorageRadius`. -> Leave it at 4000 (matches the orax config).
+- **Pallets have a separate radius.** -> `TypeRestrictedStorageRadius` (4000, plank/stem pallet build range) is a different field
+  from `StorageRadius`. -> Raised to 20000 too in the BP transplant (`typeRestrictedRadius` in `qol-values.json`); built, in-game test pending.
 - **Storage LiteData has no Capacity.** -> Only the 4 storage BPs need editing.
 - **No .usmap needed.** -> Assets use tagged properties (no `PKG_UnversionedProperties`). -> Run
   UAssetGUI with `VER_UE4_27` and no mappings. The only Nexus usmap is for Grounded 2 (UE5).
