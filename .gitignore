@@ -1,0 +1,42 @@
+# Each mod under mods/ is its own git repo, tracked separately (same layout as Farm Together 2).
+mods/
+
+# Built pak triplets and release archives
+dist/
+*.pak
+*.ucas
+*.utoc
+
+# Tool binaries: never commit. Fetch them per docs/TOOLS.md into C:\Tools\ or tools/bin/.
+tools/bin/
+*.exe
+*.dll
+*.zip
+
+# Extracted / dumped game assets (copyrighted game data): never commit.
+.tmp/
+legacy/
+json/
+*.uasset
+*.uexp
+*.ubulk
+*.usmap
+*.log
+
+# Save backups
+save-backup-*/
+
+# Claude Code: track shared config, not machine-local settings or worktrees
+.claude/settings.local.json
+.claude/worktrees/
+
+# OS / editor cruft
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+
+# Structure-review gate markers (local only)
+.structure-review-pending*
+.structure-review-paused
+.docket/

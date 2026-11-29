@@ -1,0 +1,65 @@
+stage/Paks/AutoPickUp_P.pak
+stage/Paks/AutoPickUp_P.ucas
+stage/Paks/AutoPickUp_P.utoc
+stage/Paks/zAchievementEnabler_P.pak
+stage/Paks/zAchievementEnabler_P.ucas
+stage/Paks/zAchievementEnabler_P.utoc
+stage/Win64/dwmapi.dll
+stage/Win64/ue4ss/LICENSE
+stage/Win64/ue4ss/Mods/BPML_GenericFunctions/Scripts/main.lua
+stage/Win64/ue4ss/Mods/BPModLoaderMod/Scripts/main.lua
+stage/Win64/ue4ss/Mods/BPModLoaderMod/load_order.txt
+stage/Win64/ue4ss/Mods/CheatManagerEnablerMod/Scripts/main.lua
+stage/Win64/ue4ss/Mods/ConsoleCommandsMod/Scripts/dump_object.lua
+stage/Win64/ue4ss/Mods/ConsoleCommandsMod/Scripts/main.lua
+stage/Win64/ue4ss/Mods/ConsoleCommandsMod/Scripts/set.lua
+stage/Win64/ue4ss/Mods/ConsoleCommandsMod/Scripts/summon_unloaded_assets.lua
+stage/Win64/ue4ss/Mods/ConsoleEnablerMod/Scripts/main.lua
+stage/Win64/ue4ss/Mods/Keybinds/Scripts/main.lua
+stage/Win64/ue4ss/Mods/LineTraceMod/Scripts/main.lua
+stage/Win64/ue4ss/Mods/LoadingBugWorkaroundMod/.luarc.json
+stage/Win64/ue4ss/Mods/LoadingBugWorkaroundMod/Scripts/main.lua
+stage/Win64/ue4ss/Mods/LoadingBugWorkaroundMod/enabled.txt
+stage/Win64/ue4ss/Mods/LoadingBugWorkaroundMod/options.lua
+stage/Win64/ue4ss/Mods/LoadingBugWorkaroundMod/version.txt
+stage/Win64/ue4ss/Mods/SplitScreenMod/Scripts/main.lua
+stage/Win64/ue4ss/Mods/mods.json
+stage/Win64/ue4ss/Mods/mods.txt
+stage/Win64/ue4ss/Mods/oraxQoLMod/.luarc.json
+stage/Win64/ue4ss/Mods/oraxQoLMod/LICENSE
+stage/Win64/ue4ss/Mods/oraxQoLMod/Scripts/.gitattributes
+stage/Win64/ue4ss/Mods/oraxQoLMod/Scripts/constants.lua
+stage/Win64/ue4ss/Mods/oraxQoLMod/Scripts/main.lua
+stage/Win64/ue4ss/Mods/oraxQoLMod/Scripts/mod.lua
+stage/Win64/ue4ss/Mods/oraxQoLMod/Scripts/test/config.lua
+stage/Win64/ue4ss/Mods/oraxQoLMod/Scripts/test/how to run tests.md
+stage/Win64/ue4ss/Mods/oraxQoLMod/Scripts/test/test_expected_options.lua
+stage/Win64/ue4ss/Mods/oraxQoLMod/Scripts/test/test_options.lua
+stage/Win64/ue4ss/Mods/oraxQoLMod/Scripts/test/test_runner.lua
+stage/Win64/ue4ss/Mods/oraxQoLMod/Scripts/types.lua
+stage/Win64/ue4ss/Mods/oraxQoLMod/Scripts/utils.lua
+stage/Win64/ue4ss/Mods/oraxQoLMod/enabled.txt
+stage/Win64/ue4ss/Mods/oraxQoLMod/options.lua
+stage/Win64/ue4ss/Mods/oraxQoLMod/options.lua.orax-default-1.8.1.txt
+stage/Win64/ue4ss/Mods/oraxQoLMod/version.txt
+stage/Win64/ue4ss/Mods/shared/UEHelpers/UEHelpers.lua
+stage/Win64/ue4ss/UE4SS-settings.ini
+stage/Win64/ue4ss/UE4SS.dll
+stage/manifest.txt
+stage/p.md5
+stage/uninstall-grounded-mods.ps1
+stage/w.md5
+
+# --- 2026-11-29 ~01:35 CT: host-crash workaround (both PCs) ---
+# Cause: UE4SS auto-loaded (dwmapi.dll) when HOSTING a multiplayer world crashes Grounded (orax QoL known
+#   issue "The game may crash when you create a multiplayer game"; Nexus grounded/articles/10). Client is fine.
+# Change: host loads UE4SS late, by injection, after the world is up and everyone has joined.
+# Added files:
+Maine/Binaries/Win64/ue4ss/Injector.exe          (nefarius Injector v1.5.0 x64, sha256 b435df97...a4af; zip kept here)
+_mods-2026-11-29/Injector-nefarius-1.5.0.zip     (sha256 ae872997...6a38, github.com/nefarius/Injector)
+_mods-2026-11-29/inject-ue4ss.ps1 / .cmd         (double-click .cmd after the world loads; logs inject-ue4ss.log)
+# Modified:
+Maine/Binaries/Win64/ue4ss/Mods/oraxQoLMod/Scripts/mod.lua  (local patch: apply pallet capacity to pallets that
+   already exist when injected late; original kept as backup/mod.lua.orax-1.8.1-original, sha256 77518b6d...fcd4)
+# Loader state: host3 dwmapi.dll.disabled (host: inject). host7 dwmapi.dll (client: auto-load, worked).
+# Uninstall: uninstall-grounded-mods.ps1 still removes everything (it removes the whole ue4ss folder).

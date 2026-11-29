@@ -1,0 +1,60 @@
+# STRUCTURE - Grounded workspace
+
+<!-- Last layout refresh: 2026-11-29 -->
+
+The root repo holds guides, living docs, pak tooling and install scripts. Mod sources live in
+separate, gitignored repositories under `mods/` (none yet). Tool binaries and extracted game
+assets are never tracked.
+
+## Layout
+
+- `./` - numbered guide `07-our-setup.md`, README mod index, STRUCTURE, agent instructions, editor/git configuration and `docket.json`.
+- `docs/` - living architecture, decisions, features, gotchas, roadmap and `TOOLS.md` (toolchain fetch/verify).
+- `docs/items/` - Docket work items; change through `dk` only.
+- `docs/research/` - the pak-only QoL research report and the asset feasibility check (2026-11-29).
+- `scripts/install/` - copies of the install record scripts kept in the game folder (`Grounded\_mods-2026-11-29\`): uninstall, UE4SS late injection (`inject-ue4ss`), the auto-inject watcher and its installer, and the install manifest. They resolve paths relative to their own folder, so they run from the game's record folder, not from here.
+- `tools/pak/` - Node one-off helpers used by the feasibility check: `names.js` (package summary + name map), `find.js` (search UAssetGUI JSON), `propflags.js` / `exegrep.js` (read property flags / strings from the game exe), `edit-trial.js` (the trial JSON edit).
+
+Ignored local data: `mods/`, `dist/`, `tools/bin/`, `.tmp/`, `.docket/`, extracted assets.
+
+<!-- layout-tree begin -->
+```text
+.editorconfig
+.gitignore
+07-our-setup.md
+AGENTS.md
+CLAUDE.md
+README.md
+STRUCTURE.md
+docket.json
+docs/
+  ARCHITECTURE.md
+  DECISIONS.md
+  FEATURES.md
+  GOTCHAS.md
+  ROADMAP.md
+  TOOLS.md
+  items/
+    dk-86572c88.md
+    dk-98575649.md
+  research/
+    grounded-pak-check.md
+    grounded-pak-qol-mod.md
+scripts/
+  install/
+    auto-inject-ue4ss-hidden.vbs
+    auto-inject-ue4ss.ps1
+    inject-ue4ss.cmd
+    inject-ue4ss.ps1
+    install-auto-inject.ps1
+    manifest.txt
+    uninstall-grounded-mods.ps1
+tools/
+  pak/
+    edit-trial.js
+    exegrep.js
+    find.js
+    names.js
+    propflags.js
+```
+<!-- layout-tree end -->
