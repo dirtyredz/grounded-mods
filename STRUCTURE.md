@@ -13,7 +13,10 @@ assets are never tracked.
 - `docs/items/` - Docket work items; change through `dk` only.
 - `docs/research/` - the pak-only QoL research report and the asset feasibility check (2026-11-29).
 - `scripts/install/` - copies of the install record scripts kept in the game folder (`Grounded\_mods-2026-11-29\`): uninstall, UE4SS late injection (`inject-ue4ss`), the auto-inject watcher and its installer, and the install manifest. They resolve paths relative to their own folder, so they run from the game's record folder, not from here.
-- `tools/pak/` - Node one-off helpers used by the feasibility check: `names.js` (package summary + name map), `find.js` (search UAssetGUI JSON), `propflags.js` / `exegrep.js` (read property flags / strings from the game exe), `edit-trial.js` (the trial JSON edit).
+- `scripts/pak/` - `build-groundedqol.ps1`: re-runnable build of `zzGroundedQoL_P` (extract, patch, repack, read-back) into ignored `dist/`.
+- `scripts/test/` - `solo-test.ps1`: solo launch test of the pak with UE4SS off, restores afterwards. Steps for the host+client test: `docs/TESTING.md`.
+- `scripts/lib/` - `owner-run.ps1`: shared logging/OK-FAILED plumbing (template copy).
+- `tools/pak/` - `patch-qol.js` (the declarative patch table, patcher and verifier used by the build script) and Node one-off helpers used by the feasibility check: `names.js` (package summary + name map), `find.js` (search UAssetGUI JSON), `propflags.js` / `exegrep.js` (read property flags / strings from the game exe), `edit-trial.js` (the trial JSON edit).
 
 Ignored local data: `mods/`, `dist/`, `tools/bin/`, `.tmp/`, `.docket/`, extracted assets.
 
@@ -33,6 +36,7 @@ docs/
   FEATURES.md
   GOTCHAS.md
   ROADMAP.md
+  TESTING.md
   TOOLS.md
   items/
     dk-86572c88.md
@@ -41,6 +45,12 @@ docs/
     grounded-pak-check.md
     grounded-pak-qol-mod.md
 scripts/
+  lib/
+    owner-run.ps1
+  pak/
+    build-groundedqol.ps1
+  test/
+    solo-test.ps1
   install/
     auto-inject-ue4ss-hidden.vbs
     auto-inject-ue4ss.ps1
@@ -51,6 +61,7 @@ scripts/
     uninstall-grounded-mods.ps1
 tools/
   pak/
+    patch-qol.js
     edit-trial.js
     exegrep.js
     find.js

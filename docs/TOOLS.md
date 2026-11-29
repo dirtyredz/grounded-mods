@@ -25,5 +25,7 @@ The 2026-11-29 feasibility copies still sit in the Skippy scratch folder
 `legacy/` and `json/` assets). Treat that as scratch, not a home; the build script should not
 point there.
 
+`scripts/pak/build-groundedqol.ps1` takes `-ToolsDir` (default `C:Toolsgrounded`) and `-GameDir`; it never points at the scratch folder.
+
 Not used (yet): FModel (browse assets), UEcastoc / Grounded Mod Manager (Nexus 85) as repack
 alternatives; no `.usmap` is needed (see GOTCHAS).

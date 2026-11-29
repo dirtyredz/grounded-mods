@@ -50,3 +50,9 @@ Traps. Each: **trap -> why -> do instead.** Source: [research/grounded-pak-check
   `dwmapi.dll` and injects late (07-our-setup.md). After injection, never quit to menu and re-host
   in the same game process: fully quit and relaunch. A player joining after injection may crash it.
 - **Every player installs the same pak.**
+
+## Build
+
+- **to-zen refuses BP_SurvivalPlayerCharacter + LD_SurvivalPlayerCharacter together.** -> The BP imports the LD's non-public `TeamComponent` export and retoc cannot resolve it. -> `patch-qol.js` marks that export `RF_Public` (`PUBLIC_EXPORTS`); in-game effect untested.
+- **Read-back needs the game's `global.utoc/.ucas` next to the built pak.** -> retoc cannot open a container alone. -> The build script copies them into a temp dir.
+- **Baseline check fails if `zzGroundedQoL_P` is already in Paks.** -> The extraction then reads the patched values. -> Remove the installed pak before rebuilding.
