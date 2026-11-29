@@ -20,12 +20,10 @@ Expand-Archive "$d\retoc_cli-x86_64-pc-windows-msvc.zip" $d -Force
 gh release download v1.1.0 -R atenfyr/UAssetGUI -p 'UAssetGUI.exe' -D $d
 ```
 
-The 2026-11-29 feasibility copies still sit in the Skippy scratch folder
-`~\projects\skippy\research\grounded-tools\` (`retoc/`, `uassetgui/`, plus extracted
-`legacy/` and `json/` assets). Treat that as scratch, not a home; the build script should not
-point there.
+The early feasibility copies of the tools and extracted assets live in a local scratch folder
+outside this repo; treat that as scratch, not a home.
 
-`scripts/pak/build-groundedqol.ps1` takes `-ToolsDir` (default `C:Toolsgrounded`) and `-GameDir`; it never points at the scratch folder.
+`scripts/pak/build-groundedqol.ps1` takes `-ToolsDir` (default `C:\Tools\grounded`) and `-GameDir`; it never points at scratch copies.
 
 Not used (yet): FModel (browse assets), UEcastoc / Grounded Mod Manager (Nexus 85) as repack
 alternatives; no `.usmap` is needed (see GOTCHAS).
