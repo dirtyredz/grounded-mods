@@ -8,4 +8,4 @@ Capability inventory, 2026-11-29.
 | Asset/property map for the four QoL values | Done (paths, exports, properties, flags) | `docs/GOTCHAS.md`, research check |
 | Install record + uninstall for the current mod set | Installed on both PCs 2026-11-29 | `07-our-setup.md`, `scripts/install/` |
 | UE4SS late injection for the host | Manual inject used on host3; auto-inject watcher written, not installed there | `scripts/install/` |
-| GroundedQoL pak (`zzGroundedQoL_P`) | Built by `scripts/pak/build-groundedqol.ps1`; 13 table rows (8 values) read back from the built pak 2026-11-29. In-game untested; steps in `docs/TESTING.md` | `scripts/pak/`, `tools/pak/patch-qol.js` |
+| GroundedQoL paks (`zzGroundedQoL_P` + `zzGroundedQoL_BP_P`) | `_P`: 4 storage BPs (40/40/200/200) + coziness 4000 via to-zen; `_BP_P`: hauling 20 and StorageRadius 20000 by stock-chunk transplant (no LD). Owner-verified in multiplayer 2026-11-29. Built by `scripts/pak/build-groundedqol.ps1`; steps in `docs/TESTING.md` | `scripts/pak/`, `tools/pak/patch-qol.js`, `tools/pak/transplant-bp.js` |

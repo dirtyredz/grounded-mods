@@ -23,6 +23,8 @@ Our own mods are pak-only, to drop the UE4SS dependency.
 game Paks dir --retoc to-legacy--> legacy .uasset/.uexp --UAssetGUI tojson--> JSON
    JSON --patch script (edit values / add property)--> JSON --UAssetGUI fromjson--> legacy assets
    legacy assets --retoc to-zen--> zzGroundedQoL_P.pak/.ucas/.utoc --> Maine\Content\Paks\
+
+   stock BP chunk --transplant-bp.js (in-place value edits)--> zzGroundedQoL_BP_P.pak/.ucas/.utoc (BP_SurvivalPlayerCharacter is never to-zen'd)
 ```
 
 - Extract: `retoc to-legacy --version UE4_27 -f <name> "<Paks dir>" <out>` (the Paks **directory**

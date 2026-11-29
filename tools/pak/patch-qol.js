@@ -1,4 +1,6 @@
-// zzGroundedQoL_P patch table and JSON patcher/verifier (UAssetGUI JSON, UE 4.27).
+// zzGroundedQoL_P patch table and JSON patcher/verifier (UAssetGUI JSON, UE 4.27): 4 storage BPs + GlobalBuildingData.
+// Hauling 20 / StorageRadius 20000 live in qol-values.json and are applied to the stock BP chunk by transplant-bp.js
+// (retoc to-zen corrupts BP_SurvivalPlayerCharacter, see docs/GOTCHAS.md).
 //   node patch-qol.js assets                      list asset paths (relative to Maine/Content), one per line
 //   node patch-qol.js baseline <jsonDir>          assert unpatched stock values
 //   node patch-qol.js patch <jsonDir> <outDir>    write patched JSON (only edited assets)
@@ -7,27 +9,17 @@
 const fs = require('fs');
 const path = require('path');
 
-const SURV = 'Blueprints/Player/BP_SurvivalPlayerCharacter';
 const STORE = 'Blueprints/Items/Buildings/Storage/';
-const LD = 'LiteData/Blueprints/Player/LD_SurvivalPlayerCharacter';
 
 // op 'set' edits an existing property (base = expected stock value);
 // op 'add-float' clones a FloatProperty (template) into the export and adds the name-map entry (base null).
 const TABLE = [
-  { id: 'hauling-bp', asset: SURV, export: 'HaulingComponent', prop: 'Capacity', base: 5, value: 20, op: 'set' },
-  ...['', '_Female', '_Female02', '_Gellarde', '_Male02', '_MrBones'].map((s) => (
-    { id: 'hauling-ld' + s, asset: LD + s, export: 'HaulingComponent', prop: 'Capacity', base: 5, value: 20, op: 'set' })),
   { id: 'plank-storage', asset: STORE + 'BP_PlankStorage', export: 'Default__BP_PlankStorage_C', prop: 'Capacity', base: 24, value: 40, op: 'set' },
   { id: 'log-storage', asset: STORE + 'BP_LogStorage', export: 'Default__BP_LogStorage_C', prop: 'Capacity', base: 21, value: 40, op: 'set' },
   { id: 'plank-tier3', asset: STORE + 'BP_PlankStorage_Tier3', export: 'Default__BP_PlankStorage_Tier3_C', prop: 'Capacity', base: 60, value: 200, op: 'set' },
   { id: 'log-tier3', asset: STORE + 'BP_LogStorage_Tier3', export: 'Default__BP_LogStorage_Tier3_C', prop: 'Capacity', base: 60, value: 200, op: 'set' },
-  { id: 'storage-radius', asset: SURV, export: 'ProximityInventoryComponent', prop: 'StorageRadius', base: 2000, value: 20000, op: 'set' },
   { id: 'coziness-radius', asset: 'Blueprints/Global/GlobalBuildingData', export: 'GlobalBuildingData', prop: 'CozinessCheckRadius', base: null, value: 4000, op: 'add-float', template: 'BuildSoundRange' },
 ];
-
-// retoc to-zen cannot resolve BP_SurvivalPlayerCharacter's import of this non-public LD export
-// when both packages are in one container; marking it RF_Public gives it the export hash.
-const PUBLIC_EXPORTS = [{ asset: LD, export: 'TeamComponent' }];
 
 const assetName = (a) => path.basename(a);
 const assets = () => [...new Set(TABLE.map((r) => r.asset))];
@@ -83,11 +75,6 @@ function patch(dir, outDir) {
         data.push(np);
         if (!doc.NameMap.includes(row.prop)) doc.NameMap.push(row.prop);
       }
-    }
-    for (const pe of PUBLIC_EXPORTS.filter((r) => r.asset === asset)) {
-      const ex = doc.Exports.filter((e) => e.ObjectName === pe.export);
-      if (ex.length !== 1) throw new Error(`${pe.asset}: export ${pe.export} matched ${ex.length} times`);
-      ex[0].ObjectFlags = 'RF_Public';
     }
     fs.writeFileSync(path.join(outDir, assetName(asset) + '.json'), JSON.stringify(doc));
     console.log(`patched ${asset}`);

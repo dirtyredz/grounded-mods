@@ -2,6 +2,16 @@
 
 Choices worth not re-litigating, newest first.
 
+## 2026-11-29 - Final pak set: storage via to-zen, BP via transplant
+
+**Decision:** Ship two paks. `zzGroundedQoL_P` = the 4 storage BPs + GlobalBuildingData built with retoc to-zen
+(no LD, no RF_Public, no arc rewrite). `zzGroundedQoL_BP_P` = the stock BP_SurvivalPlayerCharacter zen chunk with hauling 20
+and StorageRadius 20000 patched in place (`tools/pak/transplant-bp.js`, numbers in `tools/pak/qol-values.json`).
+**Why:** to-zen corrupts that BP's import map (152 bogus imports); arc fixing only cured the load hang. The stock chunk with
+same-size edits keeps its bundles, imports and arcs byte for byte. Owner verified the set in multiplayer (inventory, crafting,
+build click, hauling 20, radius, pallets 200, small 40, coziness). **Rejected:** fixing arcs after to-zen (still broken
+imports); keeping the LD files (damaged, unused at runtime).
+
 ## 2026-11-29 - Own pak-only QoL mod instead of orax QoL (UE4SS)
 
 **Decision:** Build one pak, `zzGroundedQoL_P`, setting hauling 20, storage 40/40/200/200,
