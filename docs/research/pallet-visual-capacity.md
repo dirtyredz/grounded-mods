@@ -21,7 +21,7 @@ The visible stack is driven by **serialized data a pak can edit**: named sockets
    | BP_LogStorage_Tier3 | `SM_Storage_Haulable_Log_B` | 60 | 60 |
 
    Socket count equals stock `Capacity` in all four, and every socket is named `StorageNNNN`. This is the display-slot list: item N is shown at socket `Storage<N>`.
-4. The game exe contains the UTF-16 format string `Storage%04d` (`tools/pak/exegrep.js` on `Maine-Win64-Shipping.exe`: 1 hit). Native code builds the socket name from an index, so the lookup is by name and index, not by a stored transform array.
+4. The game exe contains the UTF-16 format string `Storage%04d` (`tools/research/exegrep.js` on `Maine-Win64-Shipping.exe`: 1 hit). Native code builds the socket name from an index, so the lookup is by name and index, not by a stored transform array.
 5. Each socket (`StaticMeshSocket_N` export, `Sockets` array on the mesh export) is just a `SocketName` plus a `RelativeLocation`, so sockets are cheap data. The plank pallet is a regular lattice: 3 items per layer at Y or X of +70/0/-70, layer height 8 units from Z=45, orientation alternating each layer (Storage0000-2 at Z 45, 0003-5 at Z 53, and so on).
 6. Each pallet mesh also has a `*_Combined` sibling referenced from `CombinedMeshAssetUserData` (`SM_Storage_Haulable_Grass_Combined` etc., 0.4 to 1.1 MB). Unknown role (likely a merged render/LOD mesh); it may need to match the socket count.
 
