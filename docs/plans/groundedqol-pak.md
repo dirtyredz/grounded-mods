@@ -23,6 +23,7 @@ After the plan-trimmer pass (2026-11-29). No owner ask is cut or narrowed.
 | 5 | "what about instead of showing the number the number of planks/stems match the number it can actually hold, right now it only visually shows the pallet holding the default amount?" | Investigation I1 after the core four; report feasibility yes/no with estimate; does not block the pak | Written finding in docs/research/ |
 | 6 | (deferred) "is there a mod that shows how many planks and stems are on a stoage pallet when looking at it?" | dk-86572c88, P3, not built | Stays filed |
 | 7 | "can we also increase the distance I can build with planks and stems on the pallets?" | `TypeRestrictedStorageRadius` 4000 to 20000 in the BP transplant (`zzGroundedQoL_BP_P`) | Build with planks/stems from pallets far away; status: built, in-game test pending |
+| 8 | "lets update our mod to add 4x stack size on items" | `GlobalItemData.StackSizes` x4 in `zzGroundedQoL_P` via to-zen (Default 10 to 40, Ammo 30 to 120, Food 5 to 20, Resource 10 to 40, LargeResource 5 to 20, UpgradeStones 99 to 396; Single stays 1, unstackable gear, same as Nexus mod 72). Multiplier in `tools/pak/qol-values.json`. | Items stack 4x in game (owner test pending); offline read-back + import check pass |
 
 ## Goal and acceptance
 

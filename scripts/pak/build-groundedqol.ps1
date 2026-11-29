@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Builds the final zzGroundedQoL pak set from the installed game's assets: zzGroundedQoL_P (4 storage BPs +
+  Builds the final zzGroundedQoL pak set from the installed game's assets: zzGroundedQoL_P (4 storage BPs + GlobalItemData +
   GlobalBuildingData, via retoc to-zen) and zzGroundedQoL_BP_P (stock BP_SurvivalPlayerCharacter chunk with
   hauling 20 / StorageRadius 20000 patched in place, via tools/pak/transplant-bp.js).
 
