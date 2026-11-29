@@ -12,6 +12,7 @@ How to work in this repo. Orientation lives in the doc set; read those, don't du
 - **[docs/research/](docs/research/)** - the pak-only QoL research and the asset feasibility check.
 
 Grounded (1): Steam app 962130, Unreal Engine 4.27, IoStore paks (`.pak` stub + `.ucas` + `.utoc`).
+Root remote: `origin` https://github.com/dirtyredz/grounded-mods (private).
 Game exe `Maine\Binaries\Win64\Maine-Win64-Shipping.exe`; paks in `Maine\Content\Paks\`.
 
 ## Conventions
