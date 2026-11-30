@@ -1,69 +1,44 @@
-# 07 - Our setup (installed 2026-11-29)
+# 07 - Our setup (verified 2026-11-29, 9:40 PM CT)
 
-What is installed right now, on both PCs. Update this file whenever an install changes.
+What is installed right now on all four PCs. Update this file whenever an install changes.
+The reference set is **host3's** `Maine\Content\Paks` (owner: "should match whats on host3 now").
 
 ## Machines
 
-| PC | Role | Reach | UE4SS loader |
+| PC | Role | Reach | Mod set |
 |---|---|---|---|
-| host7 (this PC) | multiplayer **client** | local | `dwmapi.dll` active: UE4SS auto-loads (works as client) |
-| host3 (wife's laptop) | multiplayer **host** | `ssh host3` | `dwmapi.dll.disabled`: UE4SS is injected late after the world loads |
+| host3 (wife's laptop) | multiplayer **host**, reference | `ssh host3` | all 5 pak mods |
+| host7 (this PC) | multiplayer client | local | 4 of 5 (no Crosshair) |
+| host6 (kids) | client | `<kids-pc-user>@localhost`, key in kids-pcs | all 5 pak mods |
+| host5 (kids) | client | `<kids-pc-user>@localhost`, key in kids-pcs | all 5 pak mods |
 
-Both: Steam, Grounded **build 18247588** (1.4.7.x), game at
-`C:\Program Files (x86)\Steam\steamapps\common\Grounded`.
+All: Steam, Grounded, game at `C:\Program Files (x86)\Steam\steamapps\common\Grounded`.
+**No UE4SS or any loader on any PC**: `Maine\Binaries\Win64` holds only stock files. Never install UE4SS
+on the kids' PCs. The old UE4SS + orax QoL install (record folder `Grounded\_mods-2026-11-29\` on
+host7/host3, with its uninstall script and manifest) is superseded by the pak mods below.
 
-## Mods installed (both PCs)
+## Mods installed (pak-only, `Maine\Content\Paks\`, each `.pak` + `.ucas` + `.utoc`)
 
-| Mod | Nexus id / version | Kind | Files |
-|---|---|---|---|
-| UE4SS for Grounded | 198, 1.0.0 | loader | `Maine\Binaries\Win64\dwmapi.dll` + `ue4ss\` |
-| orax QoL | 107, v1.8.1 | UE4SS Lua | `ue4ss\Mods\oraxQoLMod\` |
-| Achievement Enabler | 171 | pak | `Maine\Content\Paks\zAchievementEnabler_P.{pak,ucas,utoc}` |
-| AutoPickUp | 216, 1.0.3 | pak | `Maine\Content\Paks\AutoPickUp_P.{pak,ucas,utoc}` |
+| Pak | What | host3 | host7 | host6 | host5 |
+|---|---|---|---|---|---|
+| `AutoPickUp_P` | Nexus 216, 1.0.3 | yes | yes | yes | yes |
+| `zAchievementEnabler_P` | Nexus 171 | yes | yes | yes | yes |
+| `zzGroundedQoL_P` | our GroundedQoL mod | yes | yes | yes | yes |
+| `zzGroundedQoL_BP_P` | our GroundedQoL blueprint half | yes | yes | yes | yes |
+| `zzGroundedQoL_Crosshair_P` | our crosshair (cosmetic, per-client) | yes | **no** | yes | yes |
 
-orax QoL options (`oraxQoLMod\options.lua`; stock defaults kept beside it as
-`options.lua.orax-default-1.8.1.txt`):
+Hash check (first 12 hex of SHA-256 of the `.ucas`): AutoPickUp 98F0CEEABF1C, AchievementEnabler
+7D2ADB2E7764, QoL A97F34F016E5, QoL_BP 3A1C94CC3640, Crosshair 803B693320DA. host6 and host5 were
+verified byte-identical to host3 after install.
 
-| Option | Value | Game default |
-|---|---|---|
-| HaulingCapacity | 20 | 5 |
-| PlankStorageCapacity / LogStorageCapacity | 40 / 40 | 24 / 21 |
-| LargePlankStorageCapacity / LargeLogStorageCapacity | 200 / 200 | 60 / 60 |
-| StorageRadius | 20000 | 2000 (pallet radius left at 4000) |
-| CozinessRange | 4000 | 2000 |
+## Updating the kids' PCs
 
-UE4SS `mods.txt`: Keybinds is off (`Keybinds : 0`); ConsoleEnabler and BPModLoader off (crash on start).
+`scripts/install/sync-kids-paks.ps1` (`-DryRun`, `-Pc host6|host5`, `-NoLaunch`; log
+`.tmp/sync-kids-paks.log`): stages host3's `*_P.*` over ssh, closes Grounded on the target
+(graceful, then force), replaces its `*_P.*` files, verifies hashes, and relaunches Grounded in the kid's
+session through a one-shot task. Pak-only; it never touches loader files.
 
-## Record folder: `Grounded\_mods-2026-11-29\`
+## Notes
 
-Kept in the game folder on each PC; copies of its scripts are in [scripts/install/](scripts/install/)
-(they resolve paths from their own folder, so run them from the record folder).
-
-- Original downloads: `UE4SS-198-1.0.0.zip`, `oraxQoL-107-1.8.1.zip`, `AchievementEnabler-171.zip`,
-  `AutoPickUp-216-1.0.3.bin`, `Injector-nefarius-1.5.0.zip`.
-- `manifest.txt` - every installed file, plus the host-workaround notes.
-- `uninstall-grounded-mods.ps1` - removes all of it (`-DryRun` to preview); ends OK/FAILED.
-- `inject-ue4ss.ps1` / `.cmd` - late-injects `ue4ss\UE4SS.dll` into the running game with nefarius
-  Injector v1.5.0 (`ue4ss\Injector.exe`); logs `inject-ue4ss.log`. Desktop shortcut
-  "Grounded - load QoL mod (after world loads)" on the host.
-- `auto-inject-ue4ss.ps1` + `auto-inject-ue4ss-hidden.vbs` - hands-free watcher: waits for the game,
-  a loaded world (memory >= 3000 MB held 10 s) and the expected players (new UDP sockets), then
-  injects once. `install-auto-inject.ps1` adds a Startup shortcut and a "Play Grounded (QoL)"
-  desktop shortcut (`-Remove`, `-DryRun`). **Written, not yet installed on host3.**
-- `backup\mod.lua.orax-1.8.1-original` - the unpatched orax script.
-
-## Host late-injection workaround
-
-UE4SS auto-loaded while **hosting** a multiplayer world crashes Grounded (known UE4SS-for-Grounded
-issue, orax known issues; Nexus grounded/articles/10). The client is fine. So on host3:
-
-1. `dwmapi.dll` is renamed `dwmapi.dll.disabled`, so the game starts without UE4SS.
-2. Host loads the world and waits until everyone has joined.
-3. Run `inject-ue4ss.cmd` (or the desktop shortcut) to load UE4SS + orax.
-4. Never quit to menu and re-host in the same game process; fully quit and relaunch. A player who
-   joins after injection may crash the host.
-
-orax `mod.lua` carries a local patch (2026-11-29, around lines 1135-1156) so pallet capacity also
-applies to pallets that already exist when UE4SS is injected late.
-
-The planned own pak mod (ROADMAP) removes the need for UE4SS on the host entirely.
+- host7 could get the Crosshair pak the same way if the owner wants it; not done.
+- Save safety and the UE4SS v4 host test (prepared, not run): `docs/plans/ue4ss-v4-host-test.md`.
