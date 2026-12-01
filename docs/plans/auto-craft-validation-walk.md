@@ -18,3 +18,6 @@ Setup: load the world; a Refinery, a Spinning Wheel, two storage chests nearby (
 13. Press F10 anywhere (world and machine screen): nothing happens. Space CRAFT, W TAKE ALL, Esc CLOSE still work on a machine screen.
 14. Capacity check on the Refinery with chest B: leave room for four outputs only: no new batch starts and no ingredients are used for 10 s; free room for five: exactly one batch arrives.
 15. Save, quit the game fully, relaunch, load: both machines keep recipe, AUTO and chest; SHOW draws to the same chest; one more batch arrives. [CK]
+
+## Added leg (2026-12-01, owner question "does the machine still work when I'm not near it?")
+- **FAR-AWAY:** with AUTO on and a recipe running, walk the player beyond maxPlayerDistance (default 2000 cm, vanilla route) or into another area. Expect log state `WaitingPlayer: local player not within maxPlayerDistance` and NO new batch; come back, expect resume without toggling AUTO. Record also what happens to a batch already in the production queue and to output draining to the assigned chest while far away. Status: UNTESTED before this leg (design says AFK/unloaded-chunk operation is out of scope).
