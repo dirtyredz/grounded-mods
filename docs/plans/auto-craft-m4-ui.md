@@ -266,3 +266,9 @@ Update only delivered behavior and verified findings:
 - Persistence retains the existing sidecar schema and identity limitations. M4 adds no save migration, world-identity redesign or AFK guarantee.
 - Shared widgets must remain collapsed outside an eligible active host screen. An unproven class-name match is insufficient.
 - A failed feasibility gate or missing independent evidence leaves the milestone incomplete; it does not narrow the ownerâ€™s ask.
+
+## Validation amendment (lead, 2026-12-01; scope unchanged, aligns Validation to Chosen scope; tell Skippy)
+- **Obsolete, dropped:** leg 3 "confirm world F8/F10 fallback" (F8 removed in S2, F10 replaced by the Assign Chest flow, docs/plans/assign-chest.md); leg 6 "native feature without the UI pak: world fallback remains usable" (no UI pak exists; the UI is the stock widgets, S1 finding).
+- **Pending owner decision:** leg 6 "non-authoritative client: controls remain hidden/inert". Deferred with the fault matrix (dk-9cce7861) in Chosen scope but still listed here; Skippy takes it to the owner.
+- **Evidence method:** the validator cannot click the game. Legs 2-5 run as ONE scripted owner walk (docs/plans/auto-craft-validation-walk.md) on the after build 205712B5 (autocraft-m2 @ 19741d2), with the lead capturing AutoCraft.log and checker dumps at each step; the validator reads those captures plus the before identities (030F51BB, 95c023e: no UI) and issues PASS/FAIL per checkpoint.
+- **Baseline:** before = 030F51BB (owner-verified M2c, no in-machine UI); UI checkpoints recorded as absent. Pending the validator's compare report.

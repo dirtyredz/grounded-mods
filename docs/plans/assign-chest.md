@@ -225,3 +225,8 @@ The native worktree has no CLAUDE/STRUCTURE/architecture doc set; its README sup
 - **Feasibility:** shipping line rendering, world-prompt insertion, global screen-open observation and first-paint geometry remain S1 gates. No API names or timing beyond the cited evidence are treated as proven.
 - **Scope assumption:** host keyboard/mouse prototype, existing class-plus-position identity and sidecar schema. No controller UI, spline/beam asset pipeline, chest list picker or world-identity redesign is included.
 - **Delivery:** this specification is returned inline for the orchestrator to save at the requested path; no code, repository files, builds or live tests were changed or run.
+## Validation amendment (lead, 2026-12-01; aligns to Chosen scope; tell Skippy)
+- **Dropped (cut in Chosen scope):** obstructed-chest/cone-fallback check (leg 4 tail), focus-loss/world-reload during Picking (leg 8 tail), unwritable sidecar (leg 9), F10-with-old-clearKeyVk-field test (leg 11 tail), pooled/first-frame frame capture (leg 2), before-SHA baseline beyond "controls absent". Line wording: the line is the stock relocate tracer (visible through walls), no colour flash; row 6 "flash" = the line stays about 1 s after F6.
+- **Pending owner decision:** the non-authoritative-client leg (see auto-craft-m4-ui.md).
+- **Evidence method:** the scripted owner walk docs/plans/auto-craft-validation-walk.md (Assign Chest part, steps 9-18) on 205712B5, with AutoCraft.log and checker dumps captured by the lead; the validator reads them and issues PASS/FAIL.
+- **Baseline:** before = autocraft-m2 @ 347470b / DLL EB1D8534 (fix7: no Assign Chest controls); pending the validator's report.

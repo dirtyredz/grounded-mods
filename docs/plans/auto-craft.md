@@ -274,3 +274,9 @@ Before implementation item writes, run `docket guide`; locate the actual item th
 - A stable world/save discriminator and safe inventory mutation contracts remain unproven. They are S1 gates, not assumed existing APIs.
 - Without proven persistent IDs, location+class identity retains the exact-location replacement limitation. Do not silently switch to ID-first persistence or nearest-chest matching.
 - Other stations, richer UI, zero-loaded-player/unloaded-chunk operation and rollout to host6 or other PCs remain out of scope. General hardening is P2; reachable loss, duplication, wrong-chest routing and client-side mutation are prototype blockers.
+
+## Validation amendment (lead, 2026-12-01; tell Skippy)
+- **Non-authoritative / plain-client leg (step 7):** pending owner decision (Skippy asking the owner).
+- **Evidence method:** the validator cannot click the game; steps 3-6 run as ONE scripted owner walk (docs/plans/auto-craft-validation-walk.md) on 205712B5 with the lead capturing AutoCraft.log and checker dumps, then the validator issues PASS/FAIL against these checkpoints.
+- **Proposed reduction (needs the sign-off bar re-check, not applied silently):** one timed 120 s run instead of three interleaved runs per SHA; the before run is "feature absent" since the before build only crafts by hand, so the "exceeds run spread" clause cannot apply.
+- **Baseline:** before = main 5246df0 (plain mod, no auto-craft) / 030F51BB; pending the validator's compare report.
