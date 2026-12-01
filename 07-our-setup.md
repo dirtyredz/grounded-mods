@@ -17,6 +17,21 @@ All: Steam, Grounded, game at `C:\Program Files (x86)\Steam\steamapps\common\Gro
 on the kids' PCs. The old UE4SS + orax QoL install (record folder `Grounded\_mods-2026-11-29\` on
 host7/host3, with its uninstall script and manifest) is superseded by the pak mods below.
 
+## 2026-11-30 update: 50-slot backpack (host7 only so far)
+
+host7 now has the **final backpack set permanently installed**: `zzGroundedQoL_P` and `zzGroundedQoL_BP_P` built from
+mod commit `2d711a2` (docs commit `ae372bb`), Steam build 18247588. Owner-verified solo on host7: main inventory and
+chest show 5 rows (50 slots). `.ucas` hashes (first 12 hex): QoL C6030A1420FA, QoL_BP 74B2801D9640 (full list in Docket
+`dk-7df9ca04` of the mod repo; the final set is in `mods/GroundedQoL/dist`).
+
+- **UE4SS on host7 is present but DISABLED**: `Maine\Binaries\Win64\dwmapi.dll.off` (no loader runs) and the
+  RecycleToInventory Lua mod is off (`ue4ss\Mods\RecycleToInventory\enabled.txt.off`). This supersedes the "no UE4SS or
+  any loader" line below for host7's files on disk; nothing loads.
+- **host3, host6 and host5 still have the previous set** (QoL A97F34F016E5, QoL_BP 3A1C94CC3640): **pending**. The
+  slot count is per player and not synced, so every player needs the new paks to get 50 slots. Install when host3 is
+  online: `scripts/install/stage-host3.ps1` (stage, then `-Push`), then `sync-kids-paks.ps1` for the kids' PCs.
+- host7's test backups (saves and old paks): `mods/GroundedQoL/.tmp/backpack-backups` (three stamped folders). Keep.
+
 ## Mods installed (pak-only, `Maine\Content\Paks\`, each `.pak` + `.ucas` + `.utoc`)
 
 | Pak | What | host3 | host7 | host6 | host5 |

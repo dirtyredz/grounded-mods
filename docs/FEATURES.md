@@ -8,4 +8,5 @@ Capability inventory, 2026-11-29.
 | Install record + uninstall for the current mod set | Installed on both PCs 2026-11-29 | `07-our-setup.md`, `scripts/install/` |
 | UE4SS late injection for the host | Manual inject used on the host PC; auto-inject watcher written, not installed there | `scripts/install/` |
 | Switch a PC from the Nexus mods to the GroundedQoL paks (reversible) | `scripts/install/switch-to-pak.ps1`, default pak folder `mods/GroundedQoL/dist` | `scripts/install/` |
+| 50-slot backpack (5 rows) in the GroundedQoL paks | Installed on host7, owner-verified solo 2026-11-30; host3/host6/host5 pending; staging script ready | `scripts/install/stage-host3.ps1`, `07-our-setup.md` |
 | GroundedQoL paks (hauling 20, storage 40/200, radii 20000, coziness 4000, 4x stacks) | Own public repo, see `mods/GroundedQoL/docs/FEATURES.md` | `mods/GroundedQoL/` |
