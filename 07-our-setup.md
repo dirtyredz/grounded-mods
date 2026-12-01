@@ -1,62 +1,54 @@
-# 07 - Our setup (verified 2026-11-29, 9:40 PM CT)
+# 07 - Our setup (verified 2026-11-30, ~10:30 PM CT)
 
-What is installed right now on all four PCs. Update this file whenever an install changes.
-The reference set is **host3's** `Maine\Content\Paks` (owner: "should match whats on host3 now").
+What is installed right now. Update this file whenever an install changes.
+Standing rule: **all PCs run the same mod set** (owner). Tonight's install covers host7 and host3; the kids' PCs are pending.
 
 ## Machines
 
-| PC | Role | Reach | Mod set |
+| PC | Role | Reach | State |
 |---|---|---|---|
-| host3 (wife's laptop) | multiplayer **host**, reference | `ssh host3` | all 5 pak mods |
-| host7 (this PC) | multiplayer client | local | 4 of 5 (no Crosshair) |
-| host6 (kids) | client | `<kids-pc-user>@localhost`, key in kids-pcs | all 5 pak mods |
-| host5 (kids) | client | `<kids-pc-user>@localhost`, key in kids-pcs | all 5 pak mods |
+| host3 (wife's laptop) | multiplayer **host** | `ssh host3` | current set (below), installed 2026-11-30 9:20 PM CT |
+| host7 (this PC) | multiplayer client / dev | local | current set (below), installed 2026-11-30 9:18 PM CT |
+| host6 (kids) | client | `<kids-pc-user>@localhost`, key in kids-pcs | OLD set (5 pak mods incl. Crosshair, old backpack): **pending** |
+| host5 (kids) | client | `<kids-pc-user>@localhost`, key in kids-pcs | OLD set: **pending** |
 
-All: Steam, Grounded, game at `C:\Program Files (x86)\Steam\steamapps\common\Grounded`.
-**No UE4SS or any loader on any PC**: `Maine\Binaries\Win64` holds only stock files. Never install UE4SS
-on the kids' PCs. The old UE4SS + orax QoL install (record folder `Grounded\_mods-2026-11-29\` on
-host7/host3, with its uninstall script and manifest) is superseded by the pak mods below.
+All: Steam, Grounded (Steam app 962130), game at `C:\Program Files (x86)\Steam\steamapps\common\Grounded`.
+Never install UE4SS on the kids' PCs.
 
-## 2026-11-30 update: 50-slot backpack (host7 only so far)
+## Current set (host7 + host3, identical)
 
-host7 now has the **final backpack set permanently installed**: `zzGroundedQoL_P` and `zzGroundedQoL_BP_P` built from
-mod commit `2d711a2` (docs commit `ae372bb`), Steam build 18247588. Owner-verified solo on host7: main inventory and
-chest show 5 rows (50 slots). `.ucas` hashes (first 12 hex): QoL C6030A1420FA, QoL_BP 74B2801D9640 (full list in Docket
-`dk-7df9ca04` of the mod repo; the final set is in `mods/GroundedQoL/dist`).
+Paks in `Maine\Content\Paks\` (each `.pak` + `.ucas` + `.utoc`):
 
-- **UE4SS on host7 is present but DISABLED**: `Maine\Binaries\Win64\dwmapi.dll.off` (no loader runs) and the
-  RecycleToInventory Lua mod is off (`ue4ss\Mods\RecycleToInventory\enabled.txt.off`). This supersedes the "no UE4SS or
-  any loader" line below for host7's files on disk; nothing loads.
-- **host3, host6 and host5 still have the previous set** (QoL A97F34F016E5, QoL_BP 3A1C94CC3640): **pending**. The
-  slot count is per player and not synced, so every player needs the new paks to get 50 slots. Install when host3 is
-  online: `scripts/install/stage-host3.ps1` (stage, then `-Push`), then `sync-kids-paks.ps1` for the kids' PCs.
-- host7's test backups (saves and old paks): `mods/GroundedQoL/.tmp/backpack-backups` (three stamped folders). Keep.
+| Pak | What | `.ucas` hash (first 12 hex) |
+|---|---|---|
+| `AutoPickUp_P` | Nexus 216, 1.0.3 | 98F0CEEABF1C |
+| `zAchievementEnabler_P` | Nexus 171 | 7D2ADB2E7764 |
+| `zzGroundedQoL_P` | our GroundedQoL (final 50-slot backpack, mod commit a05ae21) | C6030A1420FA |
+| `zzGroundedQoL_BP_P` | our GroundedQoL blueprint half | 74B2801D9640 |
 
-## Mods installed (pak-only, `Maine\Content\Paks\`, each `.pak` + `.ucas` + `.utoc`)
+**No crosshair pak on any PC** (owner: removed everywhere). host7's copy is in `.tmp\paks-disabled`; host3's trio was moved (not deleted) to `~\Grounded-mods-backup\paks-disabled\`.
 
-| Pak | What | host3 | host7 | host6 | host5 |
-|---|---|---|---|---|---|
-| `AutoPickUp_P` | Nexus 216, 1.0.3 | yes | yes | yes | yes |
-| `zAchievementEnabler_P` | Nexus 171 | yes | yes | yes | yes |
-| `zzGroundedQoL_P` | our GroundedQoL mod | yes | yes | yes | yes |
-| `zzGroundedQoL_BP_P` | our GroundedQoL blueprint half | yes | yes | yes | yes |
-| `zzGroundedQoL_Crosshair_P` | our crosshair (cosmetic, per-client) | yes | **no** | yes | yes |
+`Maine\Binaries\Win64` on both PCs also holds the **Recycle DLL**:
+- `dwmapi.dll` = recycle proxy (SHA-256 D02E1C57481520CB92DBC16400F92585B20359FBB0B0B421DDEA2DA43DE60528, built from `mods/RecycleToInventory` 5246df0, MinHook detours on DropItem / Deconstruct / CancelBuild), plus `RecycleNative.installed` marker, `RecycleNative.pdb`, and the log `RecycleNative.log`.
+- host7 also has `dwmapi.dll.off` (old UE4SS loader, stays off; no UE4SS runs). host3 has no UE4SS.
+- Remove: `mods\RecycleToInventory\scripts\deploy.ps1 -Remove -Apply` (game closed; archives the log first).
+- Status: solo live test passed on host7; the two-player test (host3 host, host7 client, real world) is **in progress**. Outcome item: Docket `dk-9b2799c6`.
 
-Hash check (first 12 hex of SHA-256 of the `.ucas`): AutoPickUp 98F0CEEABF1C, AchievementEnabler
-7D2ADB2E7764, QoL A97F34F016E5, QoL_BP 3A1C94CC3640, Crosshair 803B693320DA. host6 and host5 were
-verified byte-identical to host3 after install.
+## Backups (tonight's rollout)
+
+- host3: `~\Grounded-mods-backup\20261130-211035-rollout\` (SavedGames = full copy incl. the real world, 74 files hash-verified; Paks = old QoL/QoL_BP/Crosshair trios). Restore with the game closed.
+- host7: `mods\GroundedQoL\.tmp\backpack-backups\20261130-211025-rollout\` (Paks + SavedGames 82 files). Older: `backpack-backups\{20261130-194735 originals, -195727, -200204}`.
+
+## Installing on host3
+
+`scripts/install/stage-host3.ps1` (stage, then `-Push`). The ssh stdin push hangs intermittently; tonight's working method was an HTTP pull from host7 with command-only ssh calls (`ssh host3 "powershell -NoProfile -NonInteractive -EncodedCommand <b64>" < /dev/null`). The owner launches Grounded on host3; there is no proven safe remote launch.
 
 ## Updating the kids' PCs
 
-`scripts/install/sync-kids-paks.ps1` (`-DryRun`, `-Pc host6|host5`, `-NoLaunch`; log
-`.tmp/sync-kids-paks.log`): stages host3's `*_P.*` over ssh, closes Grounded on the target
-(graceful, then force), replaces its `*_P.*` files, verifies hashes, and relaunches Grounded in the kid's
-session through a one-shot task. Pak-only; it never touches loader files.
+`scripts/install/sync-kids-paks.ps1` (`-DryRun`, `-Pc host6|host5`, `-NoLaunch`; log `.tmp/sync-kids-paks.log`): stages host3's `*_P.*` over ssh, closes Grounded on the target, replaces its `*_P.*` files, verifies hashes, relaunches. Pak-only: it does NOT install the recycle `dwmapi.dll` (copy path tracked in `dk-018fdad4`) and would copy no crosshair now. Not run for tonight's set.
 
-## Notes
+## Not installed yet
 
-- host7 could get the Crosshair pak the same way if the owner wants it; not done.
-- Save safety and the UE4SS v4 host test (prepared, not run): `docs/plans/ue4ss-v4-host-test.md`.
-
-## Crosshair exception (owner, 2026-11-30)
-Standing rule: all PCs run the same mod set. The one exception is `zzGroundedQoL_Crosshair_P` (Crosshair v5), a cosmetic, per-client pak that is host3-only. The owner asked for it to be removed from host7: the files move to `.tmp/paks-disabled/` (never deleted) once Grounded exits, done by `scripts/install/disable-crosshair-when-closed.ps1` (a hidden waiter started 2026-11-30 ~8:30 PM CT; log `%TEMP%\grounded-crosshair-disable.log`). Takes effect on the next launch. Earlier lines in this file that list host7 with Crosshair reflect the brief evening state.
+- Door post trio (`zzDoorPost_P`, branch `door-post` @ ddb74fc in `.worktrees/GroundedQoL/door-post`): built and verified offline, awaiting a live test on host7; uninstall afterwards. See `docs/plans/door-post.md`.
+- Old UE4SS + orax QoL install record: `Grounded\_mods-2026-11-29\` on host7/host3 (superseded).
+- UE4SS v4 host test (prepared, not run): `docs/plans/ue4ss-v4-host-test.md`.

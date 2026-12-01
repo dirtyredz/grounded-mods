@@ -73,7 +73,7 @@ $w = 'C:\Program Files (x86)\Steam\steamapps\common\Grounded\Maine\Binaries\Win6
     Invoke-host3 "New-Item -ItemType Directory -Force `"$remote`" | Out-Null; 'ok'" | Out-Null
     foreach ($f in Get-ChildItem $stage -File) {
         $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes($f.FullName))
-        Invoke-host3 "[IO.File]::WriteAllBytes(`"$remote\$($f.Name)`", [Convert]::FromBase64String([Console]::In.ReadToEnd().Trim()))" $b64 | Out-Null
+        Invoke-host3 "[IO.File]::WriteAllBytes(`"$remote\$($f.Name)`", [Convert]::FromBase64String(([Console]::In.ReadToEnd() -replace '[^A-Za-z0-9+/=]', '')))" $b64 | Out-Null
     }
     $got = Invoke-host3 "Get-ChildItem `"$remote`" -Filter 'zz*' | Get-FileHash | % { `$_.Path.Split('\')[-1] + '|' + `$_.Hash }"
     $gotMap = @{}; foreach ($l in $got) { $n, $h = "$l".Split('|'); $gotMap[$n] = $h }
