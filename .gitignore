@@ -40,3 +40,7 @@ Desktop.ini
 .structure-review-pending*
 .structure-review-paused
 .docket/
+
+# Plan-job runner output
+docs/plans/*.md.events.jsonl
+docs/plans/*.md.job.json

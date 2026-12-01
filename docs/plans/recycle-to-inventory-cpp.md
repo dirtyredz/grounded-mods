@@ -1,5 +1,9 @@
 ## Chosen scope (lead, 2026-11-30, after plan-trimmer)
 
+### Amendment 2026-11-30 (lead, told Skippy)
+
+Owner loosened constraints: C++ only, parallel angles (toolchain, RE, prior-art, grant design), prototype-sized, time-boxed by owner to a ~2 h target. The UE4SS C++ template is blocked by the private UEPseudo repo (needs an Epic-linked GitHub), so the toolchain is a standalone MinHook DLL plus signature scan, no UE4SS SDK, loaded via a UE4SS Lua `package.loadlib` stub (unverified) or a proxy DLL. S1 and S2 are collapsed into one DLL that logs and grants.
+
 Mode: prototype. Build slices S1 -> S2 -> S3 in order; S1 is a stop/report gate before any grant code exists.
 
 - **Keep:** Owner-asks rows 1-4 unchanged (nothing narrowed). Toolchain preflight + stub DLL load proof (row 2). S1 log-only probe DLL (hook visibility, param layouts, requester attribution incl. other-player-closer case, sync/accepted-quantity semantics); if the reflected hook is bypassed, the native detour. S2 preferred delivery (replace only the spawn part of DropItem for accepted quantities; hands for hauling, inventory for ordinary, remainder vanilla; reentrancy guard; authority gate). S3 ladder on the host7 world copy: modded host + plain client, join/leave/rejoin, modded client on modded host, modded client on unmodded host. host7 build (no host1). One validator pass on real data. Keep PDB for symbolication. Separate repo mods/RecycleToInventory. Minimal `build.ps1` and thin `deploy-recycle.ps1` (install/remove). DECISIONS + GOTCHAS entries (native-bypass of reflected hooks; TryPickupItem leaves the ground actor).

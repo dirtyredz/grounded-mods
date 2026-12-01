@@ -31,3 +31,10 @@ belong in git.
 the new public mod repo). The lenses and the review-signoff run on Claude instead. Applies to this review only.
 **Why:** Codex launches were refused with `WORK_EXECUTION_CAPACITY` on every attempt; the owner chose to run
 the review on Claude rather than wait.
+
+## 2026-11-30 - Recycle-to-inventory goes C++
+
+**Decision:** Recycle-to-inventory is built in C++ (owner, 2026-11-30, after Lua v1/v1.2 failed). The UE4SS C++
+template is unbuildable (its private UEPseudo dependency needs an Epic-linked GitHub account), so the direction
+is a standalone MinHook DLL with no UE4SS SDK.
+**Why:** see GOTCHAS "Lua recycle attempt" and `docs/plans/recycle-to-inventory-cpp.md`.

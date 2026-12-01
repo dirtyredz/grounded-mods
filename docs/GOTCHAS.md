@@ -12,3 +12,11 @@ Paks folder, rebuild after patches, test with UE4SS off) live in the mod repo: `
 - **ssh-launched Grounded runs in session 0 and GPU-crashes.** -> Launch through the interactive scheduled task.
 - **Hauling_P (Nexus 72, 2022 BP) crashed the host on world load** with the current game build, cause unknown.
   It also conflicts with our player-blueprint override. Do not install it with GroundedQoL.
+- **Lua recycle attempt (2026-11-30).** -> A Lua `RegisterHook` on `Building:DropItem` never fires (native call).
+  `SurvivalPlayerCharacter:TryPickupItem(item,false)` does add to hands/inventory but leaves the `SpawnedItem`
+  ground actor behind (duplicates; the vanilla interact destroys it). `InventoryComponent:AddItem` takes 2
+  params (`CanAddItem` called with 1 returned false, `AddItem` threw). A `NotifyOnNewObject(/Script/Maine.SpawnedItem)`
+  callback plus `FindAllOf('Building')` polling coexisted with two host access violations inside UE4SS.dll
+  (v1 19:05, v1.2 19:46, 2026-11-30; evidence under `.tmp/crash-v1` and `.tmp/crash-v12`, not committed).
+  -> Recycling needs the native DropItem path: see `docs/plans/recycle-to-inventory-cpp.md`. The Lua mods were
+  removed from the repo (history keeps them); the installed copy in the game folder is disabled.

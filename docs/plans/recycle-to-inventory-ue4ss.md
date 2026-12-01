@@ -1,3 +1,5 @@
+SUPERSEDED by recycle-to-inventory-cpp.md (owner, 2026-11-30)
+
 # Plan: "Recycle to inventory" - first real UE4SS mod
 
 Status: PLAN ONLY (2026-11-30). Building waits for Skippy's go. Mode: prototype.
