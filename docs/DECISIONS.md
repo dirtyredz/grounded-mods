@@ -38,3 +38,14 @@ the review on Claude rather than wait.
 template is unbuildable (its private UEPseudo dependency needs an Epic-linked GitHub account), so the direction
 is a standalone MinHook DLL with no UE4SS SDK.
 **Why:** see GOTCHAS "Lua recycle attempt" and `docs/plans/recycle-to-inventory-cpp.md`.
+
+## 2026-12-01 - Assign Chest: one transient session, HUD-canvas line, F6
+
+**Decision:** The machine's chest buttons (ASSIGN / UNASSIGN CHEST + SHOW ATTACHED CHEST) drive ONE session with ONE
+line (`ui/ChestAssign`, pure rules `rules/AssignSession.hpp`). The line is drawn on the HUD canvas (AHUD::Project +
+DrawLine after ReceiveDrawHUD), on top of the world, so it shows through walls. The confirm key is F6 (no stock
+binding), shown in an extra control beside E Open; a fresh press is required after picking starts. Esc, the mouse
+cursor coming back, another window ticking or a lost endpoint cancel it; no timeout. SHOW is Hidden (not Collapsed)
+when unassigned so the bar never shifts. The F10 chest key, CHEST arming and the last-AUTO fallback are gone;
+`clearKeyVk` in AutoCraft.json is ignored.
+**Why:** owner asks in `docs/plans/assign-chest.md`; DrawDebugLine is compiled out of Shipping builds.

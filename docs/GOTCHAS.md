@@ -20,3 +20,10 @@ Paks folder, rebuild after patches, test with UE4SS off) live in the mod repo: `
   (v1 19:05, v1.2 19:46, 2026-11-30; evidence under `.tmp/crash-v1` and `.tmp/crash-v12`, not committed).
   -> Recycling needs the native DropItem path: see `docs/plans/recycle-to-inventory-cpp.md`. The Lua mods were
   removed from the repo (history keeps them); the installed copy in the game folder is disabled.
+
+- **Assign Chest (2026-12-01).** `KismetSystemLibrary::DrawDebugLine` is a no-op in the Shipping exe
+  (`ENABLE_DRAW_DEBUG` is off): draw on the HUD canvas, only right after the HUD's `ReceiveDrawHUD` (the Canvas is
+  null outside DrawHUD). Widget changes (CloseUI, creating the prompt control) run from an actor `ReceiveTick`, never
+  from the click interceptor or a widget `Tick` (Slate paint). Our own ProcessEvent calls from a listener do not reach
+  other listeners, so the crafting screen never sees the Destruct of a screen we closed: check closure with
+  `OnScreen` instead. Aim only with the stock `InteractableInRange` target (the camera-ray fallback is diagnostic).
