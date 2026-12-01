@@ -19,7 +19,7 @@ binaries and extracted game assets are never tracked.
   - `ue4ss-v4-host-test.md` - the UE4SS v4 host-safety experiment (passed 2026-11-30).
   - `recycle-to-inventory-ue4ss.md` - SUPERSEDED by the C++ plan (owner 2026-11-30).
   - `recycle-to-inventory-cpp.md` - recycle-to-inventory as a standalone C++ MinHook DLL.
-- `scripts/install/` - copies of the install record scripts kept in the game folder (`Grounded_mods-2026-11-29`): `uninstall-grounded-mods.ps1`, UE4SS late injection (`inject-ue4ss.ps1`/`.cmd`), the auto-inject watcher (`auto-inject-ue4ss.ps1`, `auto-inject-ue4ss-hidden.vbs`) and its installer (`install-auto-inject.ps1`), and `manifest.txt`. `switch-to-pak.ps1` switches a PC from the Nexus mods to the GroundedQoL paks (default pak folder `mods/GroundedQoL/dist`) and deliberately copies the paks itself, overlapping the mod repo's generic `install-paks.ps1`. `stage-host3.ps1` stages the final pak set for host3 (`-Push` installs over ssh when online); `sync-kids-paks.ps1` mirrors host3 to the kids' PCs. They resolve paths relative to their own folder.
+- `scripts/install/` - copies of the install record scripts kept in the game folder (`Grounded_mods-2026-11-29`): `uninstall-grounded-mods.ps1`, UE4SS late injection (`inject-ue4ss.ps1`/`.cmd`), the auto-inject watcher (`auto-inject-ue4ss.ps1`, `auto-inject-ue4ss-hidden.vbs`) and its installer (`install-auto-inject.ps1`), and `manifest.txt`. `disable-crosshair-when-closed.ps1` (moves the host3-only crosshair pak off host7 once the game exits), `switch-to-pak.ps1` switches a PC from the Nexus mods to the GroundedQoL paks (default pak folder `mods/GroundedQoL/dist`) and deliberately copies the paks itself, overlapping the mod repo's generic `install-paks.ps1`. `stage-host3.ps1` stages the final pak set for host3 (`-Push` installs over ssh when online); `sync-kids-paks.ps1` mirrors host3 to the kids' PCs. They resolve paths relative to their own folder.
 - `scripts/ue4ss/` - UE4SS experiment tooling, see its README: `install-test.ps1` / `uninstall-test.ps1` (v4.0.0 host-safety test, manifest-driven removal), `install-cpp-toolchain.ps1` (winget C++ toolchain), and the completed-experiment tooling `deploy-probe-mod.ps1`, `probe-mod/`, `dump-mod/` (log-only Lua probes). The Lua recycle mods were removed (see GOTCHAS).
 - `tools/research/` - Node one-offs used by the feasibility research: `names.js` (package summary + name map), `find.js` (search UAssetGUI JSON), `propflags.js` / `exegrep.js` (read property flags / strings from the game exe).
 - `mods/GroundedQoL/` - ignored here; own repo: build, install and test scripts, patch tooling, mod docs.
@@ -68,6 +68,7 @@ scripts/
     inject-ue4ss.ps1
     install-auto-inject.ps1
     manifest.txt
+    disable-crosshair-when-closed.ps1
     stage-host3.ps1
     switch-to-pak.ps1
     sync-kids-paks.ps1
