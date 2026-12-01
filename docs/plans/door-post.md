@@ -18,6 +18,21 @@ Mode: prototype. Owner-ask rows 1-4 kept, none narrowed (corner snap stays manda
 
 **Corner acceptance is mandatory.** Stock pillars serialize `Cell`, not a literal `Corner` slot. Reusing that implementation is proposed; accepting a post that only occupies the cell center would require owner OK. No such narrowing is authorized.
 
+### Closure evidence (per owner ask; rows above kept verbatim)
+
+State as of 2026-12-01. Tested trio: pak 75E714457725, ucas 24293A278454, utoc 8068163CB9EA (build 51790a1).
+
+| # | Disposition | Evidence |
+|---|---|---|
+| 1 | PASS | Owner live test of 51790a1 on host7, 2026-12-01 about 12:05 AM CT, copy world: "post looks good". One jamb, no rope ring, stays a post after build and after save/reload, collisions OK (relayed by Skippy from the owner). |
+| 2 | PASS | Same test: snaps to corners. |
+| 3 | Zero-touch part PASS; existing-name part AMENDED by owner | Zero-touch: pak only, UE4SS off, no manual ordering, boots. The "reuses an existing display name" acceptance was superseded by the owner amendment below; result is own name "Wooden Post" (string ids 90001/90002) and own icon, live-tested in the same run. |
+| 4 | Copy-world solo test PASS; rollout PARTIAL, items OPEN | Solo test on the copy world on host7: PASS. Same-set rollout (owner decision 2026-12-01: "ship the door post to host3 and host5 and keep it installed on host7; host6 not named, left alone"): host3 installed and hash-verified (pak 75E714457725, ucas 24293A278454, utoc 8068163CB9EA, bad=0 at 12:12 AM CT). host5: OPEN (install in progress). host6: not included by owner decision. Multiplayer test: OPEN (dk-285849a4). Remove-pak-and-reload uninstall test: OPEN (dk-c6e1ef69), required by this plan before leaving it installed or rolled out. |
+
+### Owner amendment (row 3, existing display name)
+
+Owner (via Skippy, 2026-12-01): "do NOT use 'Stem Pillar'. It's already an existing item ... Give the post its own name ('Wooden Post' ...) via our own text entry". The owner then asked for its own icon ("our own icon ... a distinct icon ... not a reused vanilla one"). This replaces row 3's "reuses an existing display name" acceptance with: own name "Wooden Post" (string ids 90001/90002) and own icon. Live-tested 2026-12-01 about 12:05 AM CT: "post looks good".
+
 ## Goal
 
 Produce a pak-only prototype adding one door-frame jamb as a separate buildable, with its axis aligned to a genuine corner snap point. Prove packaging offline, then let the owner’s copied-world test decide whether the snapping and new-package loading work.
