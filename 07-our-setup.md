@@ -50,7 +50,7 @@ Paks in `Maine\Content\Paks\` (each `.pak` + `.ucas` + `.utoc`):
 
 ## Not installed yet
 
-- host6 (kids): still on the OLD set (old backpack + crosshair, no recycle DLL, no door post); the owner did not name it. Backups on host5: `~Grounded-mods-backup61201-002100` (old crosshair + old QoL/QoL_BP).
+- host6 (kids): still on the OLD set (old backpack + crosshair, no recycle DLL, no door post); the owner did not name it. Backups on host5: `~\Grounded-mods-backup\20261201-002100\` (old crosshair + old QoL/QoL_BP).
 - Door post: live-tested solo on host7 (copy world) and rolled out to host3 and host5 by owner decision 2026-12-01 (the owner waived the validator and the uninstall/reload test for this rollout; the uninstall test stays open as dk-c6e1ef69). Mod repo main 8f40f03. See `docs/plans/door-post.md`.
 - Old UE4SS + orax QoL install record: `Grounded\_mods-2026-11-29\` on host7/host3 (superseded).
 - UE4SS v4 host test (prepared, not run): `docs/plans/ue4ss-v4-host-test.md`.
