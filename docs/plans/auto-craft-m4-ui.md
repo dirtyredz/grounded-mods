@@ -1,4 +1,4 @@
-# docs/plans/auto-craft-m4-ui.md
+﻿# docs/plans/auto-craft-m4-ui.md
 
 ## Chosen scope (lead, 2026-12-01; trimmer report .tmp/m4-trim.md)
 Build order stays: M2c fix build, owner F8 retest, then M4. Four slices, no owner row cut.
@@ -19,9 +19,13 @@ No asks are narrowed. PASS evidence is pending independent live validation.
 
 | # | Owner's words (verbatim, with source) | Slice | Real-data acceptance check | Status |
 |---|---|---|---|---|
-| 8 | "the recipes shown in the machine dont match the recipes in the list when cycling through f8 / however i would prefer to have a ui visual inside the machine, a button shown at the bottom like the space(craft) button that selects a recipe for auto crafting, with an icon indicating that for that recipe / the auto craft started performing the work but is not outputing into the chest" - owner live test relayed by Skippy 2026-12-01 | S1 verifies M2c inputs; S3–S7 deliver M4; S8 validates all three parts | On both real machines, compare memorized rows and displayed names; mark the highlighted recipe using the bottom bar; observe its row icon and output arriving in the assigned chest. PASS requires screenshots, inventory counts and independent report references for (a), (b), and (c). | kept |
-| 3 | output goes to ONE assigned chest; production stops when that chest is full - brief ask 3 | S4, S7–S8 | Assign chest A through the UI workflow. A refinery batch requiring five spaces consumes nothing with capacity for four; capacity for five permits exactly one batch. A nearer machine and unassigned chest receive nothing. PASS requires before/after UI counts. | kept |
-| 6 | "Config? Thats dumb we need it in game not out of the game hpw are we going to select chests and recipes optins out of the game" - owner correction relayed by Skippy 2026-12-01 | S4–S8 | Select and toggle a recipe inside its machine; arm CHEST, close the screen, look at a chest and press again. Fully restart and confirm both selections persist without editing files. PASS requires a continuous interaction recording and restart evidence. | kept |
+| 8 | "the recipes shown in the machine dont match the recipes in the list when cycling through f8 / however i would prefer to have a ui visual inside the machine, a button shown at the bottom like the space(craft) button that selects a recipe for auto crafting, with an icon indicating that for that recipe / the auto craft started performing the work but is not outputing into the chest" - owner live test relayed by Skippy 2026-12-01 | S1 verifies M2c inputs; S3â€“S7 deliver M4; S8 validates all three parts | On both real machines, compare memorized rows and displayed names; mark the highlighted recipe using the bottom bar; observe its row icon and output arriving in the assigned chest. PASS requires screenshots, inventory counts and independent report references for (a), (b), and (c). | kept |
+| 9 | “ive closed, it did not show the real name but im not concerned about that with the ui changes we wont need f8 and that code will need to be removed” — owner live test relayed by Skippy 2026-12-01 | M4 S2/S3 | When the in-machine AUTO button lands, the F8 recipe-select/cycle code and its messages are REMOVED (not hidden); the F8 display-name chase is dropped (moot; names were still row names on 621D3765, the game UI shows the real names). Kept: the chest flow only. Chosen key: F10 = CHEST (arm from the machine screen, then F10 while looking at the chest assigns); F8 is gone entirely (no F8 AUTO hotkey backup; AUTO is the mouse-clicked game button); station-clear is not kept (AUTO off preserves the chest; assigning another chest replaces it) unless the owner asks. | PASS = grep shows no F8 key poll, no recipe cycle code, no cycle messages in the DLL; AUTO + CHEST work in-screen; owner confirms. | open |
+| 10 | “Auto should work without a chest, bo chest means no output i can manually pick it up” — owner live test relayed by Skippy 2026-12-01 | M4 (loop rule) | A station with AUTO on and no chest keeps crafting; output stays in the machine's own production queue for the player to take; it stops (no ingredient use) when the machine's queue is full and resumes when the player takes items. With a chest linked behaviour is unchanged (drain to the chest). The “no output chest yet” hint is removed or softened to a one-time “output stays in the machine” note. | PASS = owner sets AUTO on a machine with no chest: it crafts until its queue is full, items are takeable, crafting resumes after take; log shows the queue-full stop with zero ingredient use. | open |
+| 11 | “if a machine is auto the recipe should already be selected instead of the default 1st option” — owner live test on 24D83110, relayed by Skippy 2026-12-01 | M4 (screen adapter) | Opening the screen of a machine that has AUTO on pre-selects/highlights its auto recipe (not the default first). Related owner bugs same test: “opening an existing auto machined has the auto button greyed out so i cant stop it” and “the auto buttons disapeaed again” (AUTO must always be clickable and stay visible on Refinery/Wheel). | PASS = owner opens an AUTO machine: its recipe is highlighted, AUTO is clickable and turns it off; buttons stay across reopen/alt-tab. | owner PASS 2026-12-01 on fix7 EB1D8534 (commit 347470b): "so far auto looks great" (AUTO never grey, recipe highlighted, no shift, buttons never lost over a full session); watch the sweep line `found a screen no event reported` |
+| 12 | “is there no way to get the buttons added before opening the screen? seeing them come in moves the buttons around and is distracting” — owner live test (fix4) relayed by Skippy 2026-12-01 | M4 (screen adapter) | AUTO and CHEST buttons are present the instant a Refinery/Wheel screen is first drawn; no visible shift or late appearance. | PASS = owner opens several machines repeatedly: buttons appear with the screen, nothing moves; log shows apply within the same frame as `tracking`. fix5 (C7981999) is the attempt. | owner PASS 2026-12-01 (fix5: buttons no longer shift or flash in) |
+| 3 | output goes to ONE assigned chest; production stops when that chest is full - brief ask 3 | S4, S7â€“S8 | Assign chest A through the UI workflow. A refinery batch requiring five spaces consumes nothing with capacity for four; capacity for five permits exactly one batch. A nearer machine and unassigned chest receive nothing. PASS requires before/after UI counts. | kept |
+| 6 | "Config? Thats dumb we need it in game not out of the game hpw are we going to select chests and recipes optins out of the game" - owner correction relayed by Skippy 2026-12-01 | S4â€“S8 | Select and toggle a recipe inside its machine; arm CHEST, close the screen, look at a chest and press again. Fully restart and confirm both selections persist without editing files. PASS requires a continuous interaction recording and restart evidence. | kept |
 
 Source: `docs/plans/auto-craft.md`, Owner asks rows 8, 3 and 6.
 
@@ -29,7 +33,7 @@ Source: `docs/plans/auto-craft.md`, Owner asks rows 8, 3 and 6.
 
 Add host-operated AUTO and CHEST key labels to the Refinery and Spinning Wheel crafting screens. AUTO toggles the highlighted memorized recipe and marks its row; CHEST begins the existing look-and-press chest assignment workflow, with persistence through `AutoCraft.stations.json` and world F8/F10 controls retained.
 
-Diagnosis: none for M4’s new UI. Row 8’s recipe-list and output-drain bugs belong to the parallel M2c fix; its verified results are prerequisites, not fixes claimed by this plan. If those prerequisites fail, return the bug to its diagnosis workflow rather than expanding M4.
+Diagnosis: none for M4â€™s new UI. Row 8â€™s recipe-list and output-drain bugs belong to the parallel M2c fix; its verified results are prerequisites, not fixes claimed by this plan. If those prerequisites fail, return the bug to its diagnosis workflow rather than expanding M4.
 
 ## Placement
 
@@ -46,7 +50,7 @@ Path prefixes:
 | `Q/tools/pak/zen-package.js` | Extract genuinely shared stock Zen parsing/packing/read-back mechanics used by the existing transplant tools and M4 where applicable. No UI policy. |
 | `Q/tools/pak/transplant-bp.js`, `Q/tools/pak/transplant-crosshair.js` | Change callers to the extracted mechanics; retain their existing feature-specific patch tables. |
 | `Q/scripts/pak/build-autocraft-ui.ps1` | Build the separate `zzGroundedQoL_AutoCraftUI_P` trio, verify it and record hashes/build identity. Reuse `scripts/lib/owner-run.ps1`. |
-| `R/src/autocraft/ui/StationApi.hpp`, `.cpp` | Add direct highlighted-recipe toggling through the existing copy → atomic save → live replacement boundary. Preserve chest assignment when turning AUTO off. |
+| `R/src/autocraft/ui/StationApi.hpp`, `.cpp` | Add direct highlighted-recipe toggling through the existing copy â†’ atomic save â†’ live replacement boundary. Preserve chest assignment when turning AUTO off. |
 | `R/src/autocraft/ui/CraftingScreen.hpp`, `.cpp` | Screen adapter: identify the active machine, read highlighted/row recipe identities, and update labels/icons through verified reflected setters. |
 | `R/src/autocraft/ui/SelectionActions.hpp`, `.cpp` | Selection workflow and context routing. Extract world selection/clear actions from `Input.cpp`; own screen actions and pending chest assignment. |
 | `R/src/autocraft/ui/Input.cpp` | Retain key polling and game-thread dispatch; forward actions to `SelectionActions`. Do not accumulate widget reflection here. |
@@ -67,7 +71,7 @@ Existing `AutoCraftWorld.cpp` is approximately 597 lines and already spans sever
 
 Every slice gets its own branch and worktree under `~\projects\.worktrees\<repo>\autocraft-m4-sN`. Cross-repository slices use matching suffixes and record the exact SHA pair. Limits below count tracked files; generated assets and evidence captures remain ignored.
 
-### S1 — essential — Go/no-go spike
+### S1 â€” essential â€” Go/no-go spike
 
 **Files, maximum three:** `Q/.../widgets.js`, `R/.../AutoCraftExperiments.cpp`, `G/.../auto-craft-m4-ui.md`.
 
@@ -83,7 +87,7 @@ The inspected tree still uses crafting-tag recipe enumeration; these contracts a
 On a copy world, prove:
 
 1. The actual screen package can display an additional bottom-bar label and a hidden row marker after packaging, boot and screen opening.
-2. The DLL reads the highlighted recipe’s stable row identity correctly while the owner changes selection on both machines.
+2. The DLL reads the highlighted recipeâ€™s stable row identity correctly while the owner changes selection on both machines.
 3. The DLL can identify rows belonging to that active screen and show/hide the marker without changing another screen.
 4. Label text can reflect the actual configured key names.
 5. The screen closes, reopens and rebuilds its rows successfully; ordinary Craft, Take All and Close still work.
@@ -98,7 +102,7 @@ Investigate the previously reported hidden `AutocraftRecipe` widget first, but v
 
 Timebox to one short spike session. Do not turn widget serialization repair into an open-ended prerequisite.
 
-### S2 — essential on the pak route — Extract shared packaging mechanics
+### S2 â€” essential on the pak route â€” Extract shared packaging mechanics
 
 **Files:** `Q/tools/pak/zen-package.js`, `transplant-bp.js`, `transplant-crosshair.js`.
 
@@ -109,7 +113,7 @@ Extract only mechanics M4 actually shares. Both existing transplant callers chan
 
 Tradeoff: keep feature-specific conversion and repair assertions local; do not build a general Unreal asset framework.
 
-### S3 — essential on the pak route — Finish hidden templates and packaging
+### S3 â€” essential on the pak route â€” Finish hidden templates and packaging
 
 **Files:** `Q/.../widgets.js`, `Q/scripts/pak/build-autocraft-ui.ps1`, `Q/STRUCTURE.md`.
 
@@ -120,15 +124,15 @@ Compare the package set with installed QoL overrides. Any overlapping package mu
 **Fast gate:** baseline assertions, exact package allowlist, template read-back, import/bundle/arc checks and hashes.  
 **Owner-visible check:** the screen loads normally with the pak alone; experimental enabling shows readable controls without covering existing content.
 
-### S4 — essential — Add direct recipe toggle
+### S4 â€” essential â€” Add direct recipe toggle
 
 **Files:** `R/.../StationApi.hpp`, `StationApi.cpp`, `tools/autocraft_check.cpp`.
 
 Add a game-thread API taking the station and verified highlighted recipe identity:
 
-- Same currently enabled recipe → off.
-- Different eligible memorized recipe → replace the selected recipe and enable AUTO.
-- Invalid station/recipe → reject without mutation.
+- Same currently enabled recipe â†’ off.
+- Different eligible memorized recipe â†’ replace the selected recipe and enable AUTO.
+- Invalid station/recipe â†’ reject without mutation.
 - Off preserves the assigned chest.
 
 Use existing `EditRecipe` and `Commit`; never use `ClearStation` for AUTO-off. Leave `CycleRecipe` available to the fallback workflow.
@@ -136,7 +140,7 @@ Use existing `EditRecipe` and `Commit`; never use `ClearStation` for AUTO-off. L
 **Fast gate:** native build and existing checker with added preservation/rejection cases.  
 **Owner-visible check:** through the opt-in spike entry point, toggle a real highlighted row on/off and confirm its chest remains assigned after restart.
 
-### S5 — essential — Add the active-screen adapter
+### S5 â€” essential â€” Add the active-screen adapter
 
 **Files:** `R/.../CraftingScreen.hpp`, `CraftingScreen.cpp`, `CMakeLists.txt`.
 
@@ -144,14 +148,14 @@ Implement the S1 contract without guessed names or offsets.
 
 Eligibility requires an active local crafting screen, host authority and `AllowedStationClass` for its actual station. `KindOf == Station` is insufficient because it includes unsupported machines.
 
-Scope row access to that screen’s widget tree. Match stable recipe identity, never row index or display text. Collapse all nonmatching markers, including recycled rows. Recompute on screen/selection changes and link-store revision changes.
+Scope row access to that screenâ€™s widget tree. Match stable recipe identity, never row index or display text. Collapse all nonmatching markers, including recycled rows. Recompute on screen/selection changes and link-store revision changes.
 
 Use existing object-array lifetime checks before accessing cached objects. Discard screen caches on close/world change. Avoid a global object scan on every `ProcessEvent`.
 
 **Fast gate:** native build and explicit missing-property/missing-template refusal.  
 **Owner-visible check:** only supported host screens display controls; changing highlight does not move the AUTO marker until a selection is committed.
 
-### S6 — essential — Extract and implement selection workflows
+### S6 â€” essential â€” Extract and implement selection workflows
 
 **Files:** `R/.../SelectionActions.hpp`, `SelectionActions.cpp`, `CMakeLists.txt`.
 
@@ -163,16 +167,16 @@ Use existing configured keys:
 - Default **F10 CHEST** inside the supported screen.
 - Existing world F8 select/cycle/assign and F10 clear remain available.
 
-S1 must inspect the real owner’s game bindings and test these keys for secondary actions. They are candidates, not proven universally unbound keys. A collision blocks that pair; select a verified unused pair through the existing key configuration and display the actual names. General automatic conflict detection is P2.
+S1 must inspect the real ownerâ€™s game bindings and test these keys for secondary actions. They are candidates, not proven universally unbound keys. A collision blocks that pair; select a verified unused pair through the existing key configuration and display the actual names. General automatic conflict detection is P2.
 
-CHEST captures the screen station’s endpoint, gives an on-screen instruction, and survives closing the crafting screen. The next CHEST press while looking at a valid chest calls `AssignChest` for that captured station. Existing F8-at-chest also completes the armed assignment.
+CHEST captures the screen stationâ€™s endpoint, gives an on-screen instruction, and survives closing the crafting screen. The next CHEST press while looking at a valid chest calls `AssignChest` for that captured station. Existing F8-at-chest also completes the armed assignment.
 
 While armed, consume CHEST before world-clear handling. Reject machines/non-chests without changing links. Clear arming after success, world change, or selecting another station. Pressing CHEST again while still in the same screen cancels arming.
 
 **Fast gate:** compile the extracted workflow without changing active callers yet.  
 **Owner-visible check:** no behavior change before activation.
 
-### S7 — essential — Connect input and presentation
+### S7 â€” essential â€” Connect input and presentation
 
 **Files:** `R/.../Input.cpp`, `SelectionActions.cpp`, `CraftingScreen.cpp`.
 
@@ -183,7 +187,7 @@ Keep input handling on the existing game-thread listener, independently of the 1
 **Fast gate:** native build; verify one press produces one action and holding a key does not repeat.  
 **Owner-visible check:** complete AUTO toggle, recipe replacement, CHEST assignment, restart and fallback workflows on both machines. Verify normal Space/W/Esc behavior.
 
-### S8 — essential — Independent acceptance and handoff
+### S8 â€” essential â€” Independent acceptance and handoff
 
 **Files:** remove spike-only mutation code in `R/.../AutoCraftExperiments.cpp`; update `G/.../auto-craft-m4-ui.md`. Documentation follows in batches of at most three files, each in its own `autocraft-m4-docs-N` worktree/branch.
 
@@ -200,7 +204,7 @@ File the deferred **fully in-UI chest picker** through Docket, linking this mile
 - Put pak baseline/read-back assertions in `Q/tools/pak/autocraft-ui/widgets.js`: expected exports, neutral actions, collapsed defaults, row marker presence and allowed package changes.
 - Record live cases in `G/docs/research/auto-craft-m4-ui.md`: both stations, multiple memorized recipes, scrolling/recycled rows, another station of the same class, unsupported shared-screen users, menu/chat exclusion, invalid chest target, restart and world fallback keys.
 - Exercise an unwritable sidecar in the disposable test environment: rejection must leave the icon and live selection unchanged.
-- No new CTest framework. M2c bug reproductions remain in that fix’s evidence.
+- No new CTest framework. M2c bug reproductions remain in that fixâ€™s evidence.
 
 ## Verification
 
@@ -223,20 +227,20 @@ Keep UE4SS disabled while retaining the native AutoCraft `dwmapi.dll` proxy. Exi
 
 ## Validation
 
-- **Claim:** The host can select a machine’s memorized auto recipe inside its crafting screen, see the correct row marker, assign its sole output chest in game, and retain those choices after restart while full-chest protection remains effective.
+- **Claim:** The host can select a machineâ€™s memorized auto recipe inside its crafting screen, see the correct row marker, assign its sole output chest in game, and retain those choices after restart while full-chest protection remains effective.
 - **Metric:** Deterministic PASS/FAIL per owner-ask checkpoint; ingredient/output deltas in items; count of unintended destinations and incorrect row markers.
-- **Method:** Independent `validator` following `~\.claude\agents\validator.md`. The orchestrator stages builds on host7; the validator does not install them. Use a disposable copy of the owner’s real world, no production secrets, identical game build/QoL configuration, and recorded native/pak SHA pairs and artifact hashes.
+- **Method:** Independent `validator` following `~\.claude\agents\validator.md`. The orchestrator stages builds on host7; the validator does not install them. Use a disposable copy of the ownerâ€™s real world, no production secrets, identical game build/QoL configuration, and recorded native/pak SHA pairs and artifact hashes.
   1. Freeze a save with a Refinery, a Spinning Wheel, two same-class stations with different selections, assigned chests, a closer unassigned chest and a closer competing machine. Record memorized rows, names and actual recipe quantities through the game UI.
   2. On each SHA, open both target screens and record whether AUTO/CHEST exist. On the after build, select two different real rows, toggle the active row off/on, scroll away/back, close/reopen and switch stations. Require exactly the appropriate station-specific marker. Check an unsupported screen sharing the identified widget class.
   3. Arm CHEST, close with Esc, reject a machine target, then assign chest A by pressing CHEST at it. Repeat with chest B to prove replacement. Confirm Space CRAFT, W TAKE ALL and Esc CLOSE still function. Confirm world F8/F10 fallback separately.
-  4. With an empty production queue and real refinery ingredients, give the assigned chest capacity for four of the five outputs. Observe for ten seconds: no new batch and no ingredient consumption. Free capacity for five, provide exactly one batch’s ingredients, and observe one completed batch reaching that chest. Count the station, assigned chest, competing machine, unassigned chest and player inventory. Confirm the wheel also delivers its selected output.
+  4. With an empty production queue and real refinery ingredients, give the assigned chest capacity for four of the five outputs. Observe for ten seconds: no new batch and no ingredient consumption. Free capacity for five, provide exactly one batchâ€™s ingredients, and observe one completed batch reaching that chest. Count the station, assigned chest, competing machine, unassigned chest and player inventory. Confirm the wheel also delivers its selected output.
   5. Save, fully exit, restart and reopen both machines. Require the same recipe markers and chest assignments; run another real batch without file edits.
   6. Test the pak without the native feature and a non-authoritative client: controls remain hidden/inert. Test the native feature without the UI pak: world fallback remains usable.
   
   For the before SHA, record absent UI checkpoints explicitly and use its existing world controls for the output/capacity checks. A failure of M2c recipe-list or delivery prerequisites blocks M4 acceptance. If the real recipe quantity differs from five, or the environment cannot reproduce the stated fixture, report INCONCLUSIVE and revise the method before implementation.
 - **Runs:** One per SHA for this deterministic acceptance sequence.
 - **Target:** All after checkpoints PASS; zero wrong-row markers, wrong-station edits or unintended transfers; zero ingredient consumption during insufficient capacity; recipe/chest persistence on both machines. The before run records the missing in-machine UI.
-- **Baseline:** pending. The orchestrator obtains the validator’s pre-M4 report on the accepted M2c SHA before developer dispatch.
+- **Baseline:** pending. The orchestrator obtains the validatorâ€™s pre-M4 report on the accepted M2c SHA before developer dispatch.
 
 ## Docs
 
@@ -244,7 +248,7 @@ Update only delivered behavior and verified findings:
 
 - `G/docs/research/auto-craft-m4-ui.md`: widget contract, spike verdict, reproduction steps and owner-row evidence links.
 - `G/docs/plans/auto-craft.md`: link M4 and its eventual acceptance report.
-- `G/docs/ARCHITECTURE.md`: correct the stale “our own mods are pak-only” statement.
+- `G/docs/ARCHITECTURE.md`: correct the stale â€œour own mods are pak-onlyâ€ statement.
 - `G/docs/DECISIONS.md`: hidden templates plus DLL control, contextual keys and deferred chest picker.
 - `G/docs/GOTCHAS.md`: shared-widget scope, packaging uncertainty and preserving the native proxy during tests.
 - `G/docs/FEATURES.md`: mark M4 validated only after the independent report.
@@ -255,10 +259,10 @@ Update only delivered behavior and verified findings:
 ## Open questions / assumptions
 
 - Exact widget/package/property names remain S1 inputs. Earlier research names are leads, not established contracts.
-- The pak pipeline’s proven widget work uses same-size stock Zen edits. Structural widget additions are unproven; DoorPost arc repair alone does not establish safety for this screen.
-- The root architecture is stale about native mods. The native README’s “not run in game” status predates the owner report; the smithing worktree’s package-count documentation also trails its code.
+- The pak pipelineâ€™s proven widget work uses same-size stock Zen edits. Structural widget additions are unproven; DoorPost arc repair alone does not establish safety for this screen.
+- The root architecture is stale about native mods. The native READMEâ€™s â€œnot run in gameâ€ status predates the owner report; the smithing worktreeâ€™s package-count documentation also trails its code.
 - V1 uses keyboard labels, an existing icon and existing HUD confirmation. Mouse-click activation, controller prompts, localization expansion and general bind discovery are P2.
 - AUTO-off prevents future batches; it does not cancel production already queued. Existing M2c handling of queued output remains authoritative.
 - Persistence retains the existing sidecar schema and identity limitations. M4 adds no save migration, world-identity redesign or AFK guarantee.
 - Shared widgets must remain collapsed outside an eligible active host screen. An unproven class-name match is insufficient.
-- A failed feasibility gate or missing independent evidence leaves the milestone incomplete; it does not narrow the owner’s ask.
+- A failed feasibility gate or missing independent evidence leaves the milestone incomplete; it does not narrow the ownerâ€™s ask.
