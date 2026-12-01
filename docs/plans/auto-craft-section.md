@@ -2,7 +2,7 @@
 
 ## Chosen scope (lead, 2026-12-01; route approved by Skippy)
 
-Keep: S1 items 1-5 (route A1, header text via string id 90106 which is already in the installed text pak, runtime populator, row filters, logged go/no-go with auto-removal on empty populator), checker rule. Keep item 6 (drop the "Auto-craft: " prefix) CUT: needs a pak rebuild; deferred until the owner PASSes the section live. Cut: A2/A3 (only if go/no-go says OFF, then re-plan). No pak build in this slice. Code + fast gate only; no deploy and no game launch until the owner's re-gate result arrives.
+PREFIX DROP PASS (owner screenshot 2026-12-01, DLL C965EAC9 + pak e3ababd). Keep: S1 items 1-5 (route A1, header text via string id 90106 which is already in the installed text pak, runtime populator, row filters, logged go/no-go with auto-removal on empty populator), checker rule. Keep item 6 (drop the "Auto-craft: " prefix) CUT: needs a pak rebuild; deferred until the owner PASSes the section live. Cut: A2/A3 (only if go/no-go says OFF, then re-plan). No pak build in this slice. Code + fast gate only; no deploy and no game launch until the owner's re-gate result arrives.
 
 ## Owner asks (verbatim)
 
