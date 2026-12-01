@@ -1,14 +1,20 @@
--- RecycleToInventory v1 (prototype). Host/solo only: every action is gated on the actor having network authority;
+-- RecycleToInventory v1.1 (prototype). Host/solo only: every action is gated on the actor having network authority;
 -- on a joined client nothing is touched. Failure of any step leaves the vanilla drop on the ground (never deletes items).
 -- Evidence (probe 3b, 2026-11-30): a deconstruct spawns the refund SpawnedItems at once, and the Building actors vanish
--- ~4-6 s later; refunds sit within ~500 cm of the vanished Building. So: remember recent refund-like spawns, and when a
--- Building vanishes, hand the matching ones to the nearest player via the game's own TryPickupItem.
+-- ~4-6 s later; refunds sit within ~500 cm of the vanished Building. So: remember recent refund-like spawns; on an
+-- accepted spawn take ONE snapshot of nearby Buildings (no periodic FindAllOf: v1's 500 ms scan crashed UE4SS on a big
+-- base) and watch just those; when a watched Building vanishes, hand the matching ones to the nearest player via the game's own TryPickupItem.
 local GRANT = true            -- false = log only
 local POLL_MS = 500
 local CLAIM_BACK_S = 10       -- spawns this recent (s) before the vanish are candidates
 local CLAIM_RADIUS = 550      -- cm from the vanished building
 local PLAYER_RADIUS = 2500    -- cm: ignore if no player this close
 local STAGGER_MS = 150
+local WATCH_RADIUS = 700      -- cm from a refund spawn: buildings watched for vanishing
+local WATCH_CAP = 64
+local RECENT_CAP = 64
+local WATCH_TTL_S = 20
+local SNAP_MIN_S = 2          -- min gap between building snapshots
 local MATERIALS = { Log = true, Rope = true, GrassPlank = true, Sprig = true, Fiber_Dry = true, Stone_Pebble = true }
 
 local t0 = os.clock()
@@ -53,6 +59,8 @@ end
 
 -- recent refund-like spawns (host-side only)
 local recent = {}
+local watch, watchSet, lastSnap = {}, {}, -100
+local snapshot
 NotifyOnNewObject("/Script/Maine.SpawnedItem", function(o)
   local born = now()
   ExecuteWithDelay(150, function()
@@ -66,6 +74,8 @@ NotifyOnNewObject("/Script/Maine.SpawnedItem", function(o)
         local l = loc(o)
         if not l then return end
         recent[#recent + 1] = { obj = o, loc = l, born = born, cls = cls, claimed = false }
+        if #recent > RECENT_CAP then table.remove(recent, 1) end
+        snapshot(l)
       end)
       if not ok then err("spawn", e) end
     end)
@@ -77,7 +87,8 @@ local function claim(bloc)
   local list = {}
   for i = #recent, 1, -1 do
     local r = recent[i]
-    if t - r.born > 30 or not r.obj:IsValid() then table.remove(recent, i)
+    local okv, valid = pcall(function() return r.obj:IsValid() end)
+    if t - r.born > 30 or not (okv and valid) then table.remove(recent, i)
     elseif not r.claimed and t - r.born <= CLAIM_BACK_S and dist(r.loc, bloc) <= CLAIM_RADIUS then
       r.claimed = true; list[#list + 1] = r
     end
@@ -101,26 +112,47 @@ local function claim(bloc)
   end
 end
 
--- Building vanish poll (host only: authority captured when first seen)
-local known = {}
+-- Building watch: no steady-state scanning. Taken once when a refund-like spawn is accepted (host only: authority
+-- captured per building), then a cheap poll checks only those few objects for vanishing.
+snapshot = function(sl)
+  if now() - lastSnap < SNAP_MIN_S then return end
+  lastSnap = now()
+  local n = 0
+  for _, b in ipairs(FindAllOf("Building") or {}) do
+    local ok, e = pcall(function()
+      if not b:IsValid() then return end
+      local a = b:GetAddress()
+      if watchSet[a] then return end
+      local bl = loc(b)
+      if not bl or dist(bl, sl) > WATCH_RADIUS or #watch >= WATCH_CAP then return end
+      watchSet[a] = true
+      watch[#watch + 1] = { obj = b, addr = a, loc = bl, auth = hasAuthority(b), since = now() }
+      n = n + 1
+    end)
+    if not ok then err("snapshot", e) end
+  end
+  log("snapshot: watching " .. #watch .. " buildings (+" .. n .. ")")
+end
+
+local busy = false
 LoopAsync(POLL_MS, function()
+  if #watch == 0 or busy then return false end
+  busy = true
   ExecuteInGameThread(function()
     local ok, e = pcall(function()
-      local seen = {}
-      for _, b in ipairs(FindAllOf("Building") or {}) do
-        if b:IsValid() then
-          local a = b:GetAddress()
-          seen[a] = true
-          if not known[a] then known[a] = { loc = loc(b), auth = hasAuthority(b) } end
-        end
-      end
-      for a, k in pairs(known) do
-        if not seen[a] then
-          known[a] = nil
-          if k.auth and k.loc then claim(k.loc) end
+      local t = now()
+      for i = #watch, 1, -1 do
+        local w = watch[i]
+        local okv, valid = pcall(function() return w.obj:IsValid() end)
+        if not (okv and valid) then
+          table.remove(watch, i); watchSet[w.addr] = nil
+          if w.auth then claim(w.loc) end
+        elseif t - w.since > WATCH_TTL_S then
+          table.remove(watch, i); watchSet[w.addr] = nil
         end
       end
     end)
+    busy = false
     if not ok then err("poll", e) end
   end)
   return false
