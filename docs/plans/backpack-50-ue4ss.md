@@ -1,6 +1,6 @@
 # Plan: first real UE4SS mod - 50 backpack slots via UE4SS Lua
 
-Status: PLAN ONLY. Building waits for Skippy's go. Mode: prototype.
+Status: SUPERSEDED (owner, 2026-11-30): "the backpack mod doesnt need UE4SS leave it that way". Backpack stays pak-only (backpack-50.md, Slice A queued). Kept for the finding that MaxSize is per-player, not host-only. Original status: PLAN ONLY. Mode: prototype.
 Parent: [ue4ss-v4-host-test.md](ue4ss-v4-host-test.md) (passed 2026-11-30: host-safe, auto-load, Lua probe ran; rounds A+B clean). Sibling plan: [backpack-50.md](backpack-50.md) (pak-only route, Slice A built, no tests run).
 Size: **light.** One Lua file (~50 lines), one install-script extension, one test round like tonight's. No Astra draft or trimmer needed; Chosen scope below is the whole plan. If the probe in step 1 fails and the fallback needs new tooling, stop and re-plan.
 
