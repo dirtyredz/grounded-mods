@@ -27,7 +27,11 @@ State as of 2026-12-01. Tested trio: pak 75E714457725, ucas 24293A278454, utoc 8
 | 1 | PASS | Owner live test of 51790a1 on host7, 2026-12-01 about 12:05 AM CT, copy world: "post looks good". One jamb, no rope ring, stays a post after build and after save/reload, collisions OK (relayed by Skippy from the owner). |
 | 2 | PASS | Same test: snaps to corners. |
 | 3 | Zero-touch part PASS; existing-name part AMENDED by owner | Zero-touch: pak only, UE4SS off, no manual ordering, boots. The "reuses an existing display name" acceptance was superseded by the owner amendment below; result is own name "Wooden Post" (string ids 90001/90002) and own icon, live-tested in the same run. |
-| 4 | Copy-world solo test PASS; rollout PARTIAL, items OPEN | Solo test on the copy world on host7: PASS. Same-set rollout (owner decision 2026-12-01: "ship the door post to host3 and host5 and keep it installed on host7; host6 not named, left alone"): host3 installed and hash-verified (pak 75E714457725, ucas 24293A278454, utoc 8068163CB9EA, bad=0 at 12:12 AM CT). host5: OPEN (install in progress). host6: not included by owner decision. Multiplayer test: OPEN (dk-285849a4). Remove-pak-and-reload uninstall test: OPEN (dk-c6e1ef69), required by this plan before leaving it installed or rolled out. |
+| 4 | Copy-world solo test PASS; rollout PARTIAL, items OPEN | Solo test on the copy world on host7: PASS. Same-set rollout (owner decision 2026-12-01: "ship the door post to host3 and host5 and keep it installed on host7; host6 not named, left alone"): host3 installed and hash-verified (pak 75E714457725, ucas 24293A278454, utoc 8068163CB9EA, bad=0 at 12:12 AM CT). host5: OPEN (install in progress). host6: not included by owner decision. Multiplayer test: OPEN (dk-285849a4). Remove-pak-and-reload uninstall test: OPEN (dk-c6e1ef69, P2), originally required by this plan before leaving it installed or rolled out; waived for this rollout only by the owner decision below. |
+
+### Owner decision: waiver (rollout)
+
+Owner decision (relayed via Skippy, 2026-12-01, about 12:2x AM CT, from the owner's own choice card): "Door post: I waive the validator and the uninstall/reload test for this rollout. Record it as my decision and finish the sign-off and push." This waives the independent validator and the plan's remove-pak-and-reload requirement FOR THIS ROLLOUT ONLY. The uninstall/reload test stays OPEN (dk-c6e1ef69, now P2), as do host5 install and the multiplayer test (dk-285849a4).
 
 ### Owner amendment (row 3, existing display name)
 
@@ -222,6 +226,10 @@ The prior-art report is stale where it says new BP/mesh copies necessarily requi
 - **Docket:** filtered access returned `DOCKET_NOT_A_REPO`; no item was claimed or changed. In the writable implementation worktree, run `docket guide` before the first item write, claim through `dk`, release when finished and run `dk check` before pushing.
 
 ## Validation
+
+Validation: waived by the owner, see decision. Owner decision (relayed via Skippy, 2026-12-01, about 12:2x AM CT, from the owner's own choice card): "Door post: I waive the validator and the uninstall/reload test for this rollout. Record it as my decision and finish the sign-off and push." This waives the independent validator and the plan's remove-pak-and-reload requirement FOR THIS ROLLOUT ONLY. The uninstall/reload test stays OPEN (dk-c6e1ef69, now P2), as do host5 install and the multiplayer test (dk-285849a4).
+
+The text below is the original validation bar, kept for the record and for any later rollout.
 
 - **Claim:** A pak-only new door-jamb buildable loads and snaps at the owner’s intended grid corners, behaves correctly through save/reload, and permits the tested world copy to load after removal.
 - **Metric:** Pass/fail for each of the ten live checkpoints, including every tested corner and quarter-turn; packaged trio SHA256 identifies the artifact.
