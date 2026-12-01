@@ -57,3 +57,6 @@ session through a one-shot task. Pak-only; it never touches loader files.
 
 - host7 could get the Crosshair pak the same way if the owner wants it; not done.
 - Save safety and the UE4SS v4 host test (prepared, not run): `docs/plans/ue4ss-v4-host-test.md`.
+
+## Crosshair exception (owner, 2026-11-30)
+Standing rule: all PCs run the same mod set. The one exception is `zzGroundedQoL_Crosshair_P` (Crosshair v5), a cosmetic, per-client pak that is host3-only. The owner asked for it to be removed from host7: the files move to `.tmp/paks-disabled/` (never deleted) once Grounded exits, done by `scripts/install/disable-crosshair-when-closed.ps1` (a hidden waiter started 2026-11-30 ~8:30 PM CT; log `%TEMP%\grounded-crosshair-disable.log`). Takes effect on the next launch. Earlier lines in this file that list host7 with Crosshair reflect the brief evening state.
