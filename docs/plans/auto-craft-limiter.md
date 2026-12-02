@@ -1,3 +1,16 @@
+## Owner decision + Chosen scope amendment (lead, 2026-12-02)
+
+**Owner answer (via Skippy choice card, 2026-12-02): accepted all 6 recommendations as written** (counts scope, per machine, steppers, 0 = Off with hard whole-batch bounds, pause-not-off, sidecar v2). Build order, owner decision 2026-12-02: B1 first, then the limiter on top of it. Base: `autocraft-radius-b1` 0993972 (B1 route + key-poller fix + evidence logging). B2 stays held.
+
+Owner asks row 1 (above) stays kept whole; its status is now **accepted, building**. Mode: prototype.
+
+Chosen scope amendment (supersedes the build base and count-source wording above):
+- **Base** = `autocraft-radius-b1` 0993972, branch `autocraft-limiter` in its own worktree. Sidecar version: B1 added NO sidecar change (config-only), so limiter v2 is the next version; older DLLs reject v2.
+- **Input reserve counts the B1 chest set** (the same cached eligible-chest snapshot and fresh counts the source selection uses; player inventory, station inventory and out-of-range storage excluded; unreadable/incomplete snapshot waits). Pool totals drive the reserve arithmetic; B1's one-sufficient-chest rule stays a separate admission condition. Reuse the existing ingredient aggregation (AutoCraftRules); do not write a second aggregator.
+- **Vanilla route in this slice:** the output cap works on both routes; the input reserve on the vanilla route is DEFERRED (its source-fidelity proof, plan S1, is not built): with a reserve set on vanilla, the station waits with a clear reason rather than guessing. Filed to Docket.
+- **Output cap** counts assigned chest + machine inventory + production queue units, deduplicated, per the plan.
+- **S3 steppers** are in this build; fit/legibility on both machines is verified live at the next owner test (S1 layout proof folded in). `RuntimeBottomButton` extraction only as needed.
+- Validation: the live test also supplies the B1 hard evidence (player distance + counts logged per batch/queue change); one validator compare at S4 per the amendment above.
 ## Chosen scope (lead, 2026-12-01; weighs the plan-trimmer's cut list, .tmp/limiter-trim.md)
 
 Mode: prototype. Owner row 1 kept whole. Build order: after keybinds S2/S3 are accepted, on a branch off autocraft-keybinds; one game at a time.
