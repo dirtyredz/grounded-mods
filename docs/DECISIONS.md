@@ -49,3 +49,15 @@ cursor coming back, another window ticking or a lost endpoint cancel it; no time
 when unassigned so the bar never shifts. The F10 chest key, CHEST arming and the last-AUTO fallback are gone;
 `clearKeyVk` in AutoCraft.json is ignored.
 **Why:** owner asks in `docs/plans/assign-chest.md`; DrawDebugLine is compiled out of Shipping builds.
+
+## 2026-12-02 - Auto-craft B1: station-centred sourcing, one chest per batch, no player gate
+
+**Decision:** A global route `stationRadius` (`AutoCraft.json`, default route stays `vanilla`; radius default 2000 cm)
+makes AUTO stations take a whole batch from ONE chest within the radius of the STATION and call the native station
+craft (exe+0x1785940) once, with no player-distance gate. No automatic fallback to vanilla; pooling across chests (B2),
+a per-station source button, the sidecar version bump and the limiter snapshot are deferred. Every batch is verified
+after the call (exact ingredient decrease, unrelated rows unchanged, one new queue entry, station inventory unchanged);
+a mismatch pauses that station ("integrity fault", never retried, cleared only by AUTO off/on or restart). Production
+time is in calendar units (~120 s each); the loop's drain wait now converts it.
+**Why:** owner asks in `docs/plans/auto-craft-machine-radius.md` (owner decision 2026-12-02: B1 first, limiter on top).
+S1 probe showed the game finishes queued entries on the calendar while the player is at 54 m. Code: autocraft-radius-b1.

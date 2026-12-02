@@ -27,3 +27,13 @@ Paks folder, rebuild after patches, test with UE4SS off) live in the mod repo: `
   from the click interceptor or a widget `Tick` (Slate paint). Our own ProcessEvent calls from a listener do not reach
   other listeners, so the crafting screen never sees the Destruct of a screen we closed: check closure with
   `OnScreen` instead. Aim only with the stock `InteractableInRange` target (the camera-ray fallback is diagnostic).
+
+- **Auto-craft B1 (2026-12-02).** (1) The existing drain treats EVERYTHING in the station inventory as finished
+  output, so B1 must never stage ingredients there (VerifyBatch requires the station inventory unchanged). (2) New
+  or moved-in chests take ~30 s to count (shared sliced sweep, 30 s refresh; nothing crafts before the first complete
+  sweep). (3) An integrity fault survives rescans/edits and clears only when that station's AUTO goes off and on
+  (wait >1 s between, the loop ticks once a second) or the game restarts. (4) `ProductionTime` is calendar units,
+  ~120 real seconds each (Crude Rope 1.2 -> ~144 s); the `120` is the default-day-length value from the S1 probe.
+  (5) Far-away production proven only at 54 m; 269 m was inconclusive (4 s window). (6) A downgrade to an older DLL
+  is safe for B1 (config-only), unlike a sidecar version bump. (7) Sweep cost 10.4 ms / 348k slots was measured
+  live; per-station `Near()` cost is not yet measured.
