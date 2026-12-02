@@ -1,5 +1,8 @@
 ## Owner decision + Chosen scope amendment (lead, 2026-12-02)
 
+
+**Owner decision 2026-12-02 (verbatim): "include the input reserve on the old near-player route in this build too."** Supersedes the "vanilla route input reserve DEFERRED" bullet below (dk-88f8c5e4 un-deferred). The vanilla-route reserve counts the exact player-relative pool vanilla crafting consumes (accepted point 1). New **slice C** (after A and B): (1) static diagnosis finds the engine's own aggregate ingredient count for the player's craft pool (the number the stock crafting screen/CanCraft uses: backpack + nearby/hauling sources, range rules); (2) slice C builds InventoryCounts' vanilla pool on that contract and removes the "not supported" wait; (3) live proof at the owner test (count vs real inventory, one vanilla station). Still one owner trip, after C lands. If the diagnosis finds no safe aggregate contract, report the blocker; no silent reduction.
+
 **Owner answer (via Skippy choice card, 2026-12-02): accepted all 6 recommendations as written** (counts scope, per machine, steppers, 0 = Off with hard whole-batch bounds, pause-not-off, sidecar v2). Build order, owner decision 2026-12-02: B1 first, then the limiter on top of it. Base: `autocraft-radius-b1` 0993972 (B1 route + key-poller fix + evidence logging). B2 stays held.
 
 Owner asks row 1 (above) stays kept whole; its status is now **accepted, building**. Mode: prototype.
