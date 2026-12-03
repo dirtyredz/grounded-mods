@@ -37,3 +37,6 @@ Paks folder, rebuild after patches, test with UE4SS off) live in the mod repo: `
   (5) Far-away production proven only at 54 m; 269 m was inconclusive (4 s window). (6) A downgrade to an older DLL
   is safe for B1 (config-only), unlike a sidecar version bump. (7) Sweep cost 10.4 ms / 348k slots was measured
   live; per-station `Near()` cost is not yet measured.
+
+- **Limiter UI v2 (UI_BottomButton):** hiding only the key glyph leaves `Overlay_0 -> SizeBox_1` (58x44) in front of the text, so it looks right-justified and the button is wide; collapse the whole `Overlay_0`. Label buttons sized by their text break row alignment: give both the same minimum width.
+- **Output cap count:** `GetItemCount` (the game's pool count) includes the player's backpack, so cap/HAVE on the vanilla route include it; the cap used to ignore nearby storage entirely.
