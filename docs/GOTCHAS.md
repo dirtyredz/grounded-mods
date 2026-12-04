@@ -40,3 +40,15 @@ Paks folder, rebuild after patches, test with UE4SS off) live in the mod repo: `
 
 - **Limiter UI v2 (UI_BottomButton):** hiding only the key glyph leaves `Overlay_0 -> SizeBox_1` (58x44) in front of the text, so it looks right-justified and the button is wide; collapse the whole `Overlay_0`. Label buttons sized by their text break row alignment: give both the same minimum width.
 - **Output cap count:** `GetItemCount` (the game's pool count) includes the player's backpack, so cap/HAVE on the vanilla route include it; the cap used to ignore nearby storage entirely.
+
+- **Game backups live on the NAS (2026-12-04, owner ask "for game backups make sure were using NAS").** C: was
+  filling up. All backups (pre-swapNN paks, save backups, backpack-solo backups) go to
+  `\host2\home\Backups\Steam Game Backups\Grounded\<name>\` (falls back to `\localhost\home` off-LAN,
+  same as the transcript backup). Real copies, no hardlinks, so back up only the changed paks and saves, never the
+  stock game. Scripts in `scripts/backup/` (`-DryRun`, size+SHA256 verified, end OK/FAILED):
+  `backup-to-nas.ps1 -Name pre-swapNN -Path <files/dirs>`, `restore-from-nas.ps1 -Name pre-swapNN -Destination <dir>`
+  (refuses while Grounded runs and the destination is the Steam install), `move-backups-to-nas.ps1 -Source <dir>`
+  (copy, verify every file, then delete the local copy). `backpack-solo.ps1` writes its backups to the NAS too
+  (`...\Grounded\backpack-backups`; local `.tmp` only with a warning if the NAS is unreachable). To restore swap34:
+  close the game, `restore-from-nas.ps1 -Name pre-swap36-backup -Destination <Paks dir>` (add `-DryRun` first).
+  Kept local on purpose: `.tmp\stockgame` (hardlinked to Steam) and `.tmp\evidence-postfail`.
